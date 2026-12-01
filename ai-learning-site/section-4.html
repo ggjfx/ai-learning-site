@@ -43,7 +43,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
       <h2>学习目标</h2>
       <ul>
         <li>认识 AI 小项目常见的技术组件</li>
@@ -52,7 +52,7 @@
       </ul>
     </section>
 
-    <section class="card article">
+    <section class="card article" data-reveal>
       <h2>1. 常见技术组件</h2>
       <p>一个 AI 小项目通常由几块拼起来：Python 负责后端逻辑，LLM API 提供生成能力，Embedding / 向量数据库负责语义检索，RAG 知识库负责组织资料，Agent 框架负责任务规划与工具调度，前端网页负责界面展示。</p>
       <p>不需要一开始就全部用上。做知识库问答，核心是 Embedding、向量数据库和 RAG；做模板展示类工具，前端网页加提示词模板就够了。</p>
@@ -76,13 +76,13 @@
       <p>需要基于资料 → 走知识库问答；需要多步判断和调用 → 加 Agent；只是套模板 → 提示词模板库更省成本。第一版都可以从本地最小版本起步，接 API、上数据库属于后续扩展。</p>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
       <h2>案例</h2>
         <div class="case-card"><h3>案例：资料问答知识库</h3><p>笔记内容入库 → Embedding 向量化 → 向量数据库检索相关片段 → 模型基于资料回答。核心在检索链路，不在模型大小。</p></div>
         <div class="case-card"><h3>案例：提示词模板库</h3><p>整理各类场景模板 → 前端网页展示和套用，首期不接模型 API，先把内容和结构做扎实。</p></div>
     </section>
 
-    <section class="exercises-section">
+    <section class="exercises-section" data-reveal>
       <h2>练习题（共 6 题）</h2>
       <p class="small muted">先自己做一遍，再点「显示答案与解析」对照。题目本身不自动判分，答完可点「我答对了 / 我答错了」记录自评。</p>
       <div class="exercises">
@@ -214,7 +214,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
       <h2>模块小结</h2>
       <p>AI 小项目由若干组件组合而成。先判断项目类型，再选对应组件，从本地最小版本起步，后续按需扩展。</p>
     </section>
@@ -235,6 +235,7 @@
   <script src="js/store.js"></script>
   <script src="js/questions.js"></script>
   <script src="js/level.js"></script>
+  <script src="js/sylva.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

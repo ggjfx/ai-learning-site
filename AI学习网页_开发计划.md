@@ -296,3 +296,13 @@ syncPlan()                        今日计划状态与模块状态同步（无�
 - **控件**：按钮统一药丸形（980px 圆角），主按钮品牌蓝、次按钮浅灰、文字按钮品牌色；模块卡片悬停上浮 + 阴影过渡（0.3s cubic-bezier）；关卡卡片增加大号幽灵数字（纯 CSS `attr(data-level)`）；
 - **状态与图表**：星级金色、学习曲线品牌蓝、通关 / 进行中 / 未开始徽标全部对齐新令牌；
 - **兼容与回归**：不新增 HTML 结构、不改 `data-role` 约定，PRD 验收口径（零外链、无死链、无 JS 可读、响应式）不变；phase1 中三处设计硬值断言同步更新为新令牌；新增 `tests/phase8.test.mjs`（12 项）锁定设计系统；全量 8 套件 91 项全部通过。
+
+### 8.5 视觉与交互重构（Sylva skill · Living Green 设计语言）
+
+用户提供 `绿色生活-Sylva-skill.md`（描述复刻 designcode.io「Sylva」落地页的 skill，旗舰变体 Living Green：深绿生态 Three.js 场景 + 液态金属控件 + 磨砂玻璃 + Lexend 字体），要求结合它重新设计全套 UI、页面结构和交互。
+
+- **取舍决策**：skill 要求「逐字节复制原创 HTML」，但其引用的源文件与资产（three.min.js、lexend-latin.woff2、版权图片）未随文件提供；为守住「零外链、离线可用、无 JS 可读」三条硬约束，**不引入 Three.js、不复制版权资产**，改为零依赖实现其设计语言：深绿生态世界用纯本地 Canvas 2D（光斑 / 萤火粒子 / 飘叶 / 指针视差），Lexend 字体下载 OFL 开源版本地打包；
+- **设计系统（第三版）**：苔原底 `#eef2ea`、深林墨 `#14281d`、品牌绿 `#1c6b45`、森林深绿 `#0e2417`、奶油白 `#f2f7ee`、金色星级 `#e9a416`；20px 有机圆角、绿色调柔和阴影、深林绿页脚；
+- **页面结构**：首页 hero 内嵌生态画布（`data-role="hero"` / `data-role="hero-canvas"`），hero 内收容深绿玻璃板闯关总览；各区块加 `data-reveal` 滚动显现标注与英文章节眉（section-kicker）；模块页 / 备份页同步挂接；三页均引入 `js/sylva.js`；
+- **交互**：滚动显现（IntersectionObserver + 滚动兜底清扫，一次性跳页不会卡隐藏）；`prefers-reduced-motion` 下动画静止、内容不隐藏；关闭 JS 时内容默认全部可见；悬停上浮、液态金属按钮高光；
+- **文件与测试**：新增 `js/sylva.js`、`assets/fonts/lexend-var.woff2`；重写 `css/style.css`，修改 `tools/build.mjs`；phase1 三处设计硬值断言更新（`#eef2ea` / `#e6efe3` / 20px）；重写 `tests/phase8.test.mjs`（13 项）锁定第三版设计系统；新增 `tests/phase9.test.mjs`（9 项）覆盖动画运行 / 减动效降级 / 滚动显现 / 无 JS 可见 / 视差 / 闯关答题回归 / 移动端 390px；全量 9 套件 101 项全部通过。

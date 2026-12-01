@@ -15,7 +15,8 @@ const phases = [
   'phase5.test.mjs',
   'phase6.test.mjs',
   'phase7.test.mjs',
-  'phase8.test.mjs'
+  'phase8.test.mjs',
+  'phase9.test.mjs'
 ];
 
 const titles = {
@@ -26,7 +27,8 @@ const titles = {
   'phase5.test.mjs': '阶段五 · 本地备份与恢复',
   'phase6.test.mjs': '阶段六 · 整体验收',
   'phase7.test.mjs': '阶段七 · 闯关玩法与学习曲线',
-  'phase8.test.mjs': '阶段八 · Apple 风格视觉改版'
+  'phase8.test.mjs': '阶段八 · Sylva 绿色生活视觉重构',
+  'phase9.test.mjs': '阶段九 · Sylva 交互与动效'
 };
 
 console.log('AI 启航 · 全量测试');

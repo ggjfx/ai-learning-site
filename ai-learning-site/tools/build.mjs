@@ -248,27 +248,31 @@ function renderIndex() {
     })
     .join('\n');
 
-  const content = `    <section class="hero">
-      <p class="eyebrow">${esc(COURSE.meta.subtitle)} · 第一版</p>
-      <h1>${esc(COURSE.meta.title)}</h1>
-      <p class="hero-sub">${esc(COURSE.meta.description)}</p>
-      <div class="hero-tags">
-        <span class="badge soft">本机浏览器运行</span>
-        <span class="badge soft">不登录</span>
-        <span class="badge soft">不联网</span>
-        <span class="badge soft">不上传数据</span>
-      </div>
-      <div class="level-overview" data-role="level-overview">
-        <div class="level-overview-head">
-          <span class="level-overview-title">闯关进度</span>
-          <span class="level-overview-num"><strong data-role="overview-count">0 / ${COURSE.modules.length} 关</strong> · <span data-role="overview-stars">0 / ${COURSE.modules.length * 3} 星</span></span>
+  const content = `    <section class="hero" data-role="hero">
+      <canvas class="hero-canvas" data-role="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow">${esc(COURSE.meta.subtitle)} · 第一版</p>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.description)}</p>
+        <div class="hero-tags">
+          <span class="badge soft">本机浏览器运行</span>
+          <span class="badge soft">不登录</span>
+          <span class="badge soft">不联网</span>
+          <span class="badge soft">不上传数据</span>
         </div>
-        <div class="level-bar"><span class="level-bar-fill" data-role="overview-bar"></span></div>
-        <p class="small muted">每关 ${COURSE.modules.map((m) => m.exercises.length).join('、')} 题：全部题显示过答案（或手动标记完成）即通关；通关后按自评正确率给星，≥90% 三星、≥70% 两星、其余一星。</p>
+        <div class="level-overview" data-role="level-overview">
+          <div class="level-overview-head">
+            <span class="level-overview-title">闯关进度</span>
+            <span class="level-overview-num"><strong data-role="overview-count">0 / ${COURSE.modules.length} 关</strong> · <span data-role="overview-stars">0 / ${COURSE.modules.length * 3} 星</span></span>
+          </div>
+          <div class="level-bar"><span class="level-bar-fill" data-role="overview-bar"></span></div>
+          <p class="small">每关 ${COURSE.modules.map((m) => m.exercises.length).join('、')} 题：全部题显示过答案（或手动标记完成）即通关；通关后按自评正确率给星，≥90% 三星、≥70% 两星、其余一星。</p>
+        </div>
       </div>
     </section>
 
-    <section>
+    <section data-reveal>
+      <p class="section-kicker">Level Map · 闯关地图</p>
       <h2>闯关地图：四个关卡</h2>
       <p class="small muted">按顺序闯关最省力：通关一关点亮星星，再进下一关。页面不锁死，任何时候都能回看任意一关。</p>
       <div class="grid grid-4">
@@ -276,13 +280,15 @@ ${cards}
       </div>
     </section>
 
-    <section>
+    <section data-reveal>
+      <p class="section-kicker">Learning Path · 学习路线</p>
       <h2>学习路线</h2>
       <div class="roadmap">${roadmap}</div>
       <p class="small muted" style="margin-top:10px">按顺序学：先能认出身边的 AI，再学会把需求说清楚，然后理解模型、检索、智能体怎么配合，最后认识技术栈和项目方向。</p>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
+      <p class="section-kicker">Today · 今日计划</p>
       <h2>今日计划</h2>
       <p class="small muted">计划与四个模块的进度自动关联：模块内的练习题全部显示过答案（或手动标记完成）后，这里的状态会同步变为「已完成」。</p>
       <ul class="plan-list">
@@ -291,7 +297,8 @@ ${planItems}
       <p class="note-inline" style="margin-top:14px">计划记录和答题进度一起保存在当前电脑本地：刷新、关闭浏览器、重启电脑都不会丢失。</p>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
+      <p class="section-kicker">Growth · 学习曲线</p>
       <h2>学习曲线</h2>
       <p class="small muted">按「首次显示答案的时间」按天累计，看看自己这几天一共学了多少。</p>
       <div class="chart" data-role="chart">
@@ -307,7 +314,8 @@ ${planItems}
       <p class="small muted chart-tip">曲线只统计本机浏览器里的记录；导出备份再恢复后，曲线会一起回来。</p>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
+      <p class="section-kicker">Local & Private · 本地数据</p>
       <h2>本地数据说明</h2>
       <ul>
         <li>课程内容（文章、题目、选项、解析）保存在本文件夹的网页文件里；</li>
@@ -323,7 +331,7 @@ ${planItems}
     bodyAttrs: ' data-page="index"',
     activeId: 'index',
     content,
-    scripts: ['js/data.js', 'js/store.js', 'js/questions.js', 'js/level.js', 'js/chart.js', 'js/main.js']
+    scripts: ['js/data.js', 'js/store.js', 'js/questions.js', 'js/level.js', 'js/chart.js', 'js/sylva.js', 'js/main.js']
   });
 }
 
@@ -377,23 +385,23 @@ function renderModule(mod, idx) {
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
       <h2>学习目标</h2>
       <ul>
 ${goals}
       </ul>
     </section>
 
-    <section class="card article">
+    <section class="card article" data-reveal>
 ${article}
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
       <h2>案例</h2>
 ${cases}
     </section>
 
-    <section class="exercises-section">
+    <section class="exercises-section" data-reveal>
       <h2>练习题（共 ${mod.exercises.length} 题）</h2>
       <p class="small muted">先自己做一遍，再点「显示答案与解析」对照。题目本身不自动判分，答完可点「我答对了 / 我答错了」记录自评。</p>
       <div class="exercises">
@@ -401,7 +409,7 @@ ${questions}
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
       <h2>模块小结</h2>
       <p>${esc(mod.summary)}</p>
     </section>
@@ -417,7 +425,7 @@ ${questions}
     bodyAttrs: ` data-page="module" data-module="${mod.id}"`,
     activeId: mod.id,
     content,
-    scripts: ['js/data.js', 'js/store.js', 'js/questions.js', 'js/level.js', 'js/main.js']
+    scripts: ['js/data.js', 'js/store.js', 'js/questions.js', 'js/level.js', 'js/sylva.js', 'js/main.js']
   });
 }
 
@@ -461,7 +469,7 @@ ${m.exercises
       <strong>提示：</strong><span>当前浏览器不支持或禁用了本地存储，学习记录无法保存。请改用 Chrome 或 Edge 打开本网页。</span>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
       <h2>模块进度</h2>
       <table class="status-table">
         <thead><tr><th>模块</th><th>状态</th><th>已显示答案 / 总题数</th><th>最近访问</th></tr></thead>
@@ -472,12 +480,12 @@ ${rows}
       <p class="small muted" style="margin-top:12px" data-role="last-visit">最近访问：—</p>
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
       <h2>答题记录</h2>
 ${qlogs}
     </section>
 
-    <section class="card">
+    <section class="card" data-reveal>
       <h2>备份与恢复</h2>
       <div class="backup-actions">
         <button type="button" class="btn" data-role="export">导出备份文件</button>
@@ -497,7 +505,7 @@ ${qlogs}
     bodyAttrs: ' data-page="backup"',
     activeId: 'data-backup',
     content,
-    scripts: ['js/data.js', 'js/store.js', 'js/backup.js', 'js/main.js']
+    scripts: ['js/data.js', 'js/store.js', 'js/backup.js', 'js/sylva.js', 'js/main.js']
   });
 }
 
