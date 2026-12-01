@@ -14,7 +14,8 @@ const phases = [
   'phase4.test.mjs',
   'phase5.test.mjs',
   'phase6.test.mjs',
-  'phase7.test.mjs'
+  'phase7.test.mjs',
+  'phase8.test.mjs'
 ];
 
 const titles = {
@@ -24,7 +25,8 @@ const titles = {
   'phase4.test.mjs': '阶段四 · 本地记录与今日计划',
   'phase5.test.mjs': '阶段五 · 本地备份与恢复',
   'phase6.test.mjs': '阶段六 · 整体验收',
-  'phase7.test.mjs': '阶段七 · 闯关玩法与学习曲线'
+  'phase7.test.mjs': '阶段七 · 闯关玩法与学习曲线',
+  'phase8.test.mjs': '阶段八 · Apple 风格视觉改版'
 };
 
 console.log('AI 启航 · 全量测试');

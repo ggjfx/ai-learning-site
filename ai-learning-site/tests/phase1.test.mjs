@@ -166,9 +166,9 @@ suite.test('浏览器可打开首页，数据与样式正常加载', async () =>
   assertEqual(info.modules, 4, 'AI_COURSE 模块数量');
   assertEqual(info.navCount, 6, '导航项数量');
   assertEqual(info.cards, 4, '首页模块卡片数量');
-  assertEqual(info.bg, 'rgb(245, 247, 251)', '样式表未生效（body 背景色不是设计值）');
-  assertEqual(info.chipBg, 'rgb(232, 239, 255)', '样式表未生效（学习路线节点背景色不是设计值）');
-  assertEqual(info.cardRadius, '14px', '样式表未生效（卡片圆角未应用）');
+  assertEqual(info.bg, 'rgb(245, 245, 247)', '样式表未生效（body 背景色不是设计值 #f5f5f7）');
+  assertEqual(info.chipBg, 'rgb(245, 245, 247)', '样式表未生效（学习路线节点背景色不是设计值）');
+  assertEqual(info.cardRadius, '18px', '样式表未生效（卡片圆角未应用 18px）');
   assertEqual(info.errors, 0, '页面存在 JS 报错');
   await page.close();
 });
