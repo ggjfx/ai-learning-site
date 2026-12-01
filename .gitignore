@@ -1,0 +1,11 @@
+# 系统与编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# 测试/构建临时文件
+_nojs-check.html
+*.tmp
+*.log

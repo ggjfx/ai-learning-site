@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模块三：理解 LLM、RAG、Agent 基础流程与工作流 · AI 启航</title>
+  <meta name="description" content="通俗讲解 AI 基础概念，配套选择、填空、匹配与流程排序练习。网页在本机浏览器运行，学习记录保存在当前电脑。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="module" data-module="section-3">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">AI 启航<span class="brand-dot"> · </span>零基础 AI 学习平台</a>
+    <nav class="main-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="section-1.html">生活 AI 认知</a></li>
+        <li><a href="section-2.html">提示词写作</a></li>
+        <li><a href="section-3.html" class="is-active" aria-current="page">核心流程理解</a></li>
+        <li><a href="section-4.html">技术栈与项目方向</a></li>
+        <li><a href="data-backup.html">本地记录与备份</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+    <section class="module-hero">
+      <p class="eyebrow">模块三 / 共 4 个模块 · 核心动作：流程理解与关系梳理</p>
+      <h1>理解 LLM、RAG、Agent 基础流程与工作流</h1>
+      <p>看懂大模型、知识库问答、智能体各自负责什么，以及它们是怎么衔接起来的。</p>
+      <div class="module-meta">
+        <span class="badge" data-status="not_started" data-role="module-status">未开始</span>
+        <span data-role="module-progress">已完成 0 / 7 题</span>
+      </div>
+      <div class="module-toolbar">
+        <button type="button" class="btn btn-plain" data-role="toggle-complete">手动标记为已完成</button>
+        <a class="btn btn-ghost" href="data-backup.html">查看学习记录</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>学习目标</h2>
+      <ul>
+        <li>说清 LLM、RAG、Agent 各自负责什么</li>
+        <li>看懂 RAG 流程和 Agent Loop 流程</li>
+        <li>能区分关键词检索、向量检索和混合检索</li>
+        <li>能判断某个环节属于哪一部分</li>
+      </ul>
+    </section>
+
+    <section class="card article">
+      <h2>1. 先理清概念关系</h2>
+      <p>层级关系是：AI ⊃ 机器学习 ⊃ 深度学习 ⊃ 大语言模型（LLM）。人工智能是最大的范围；机器学习是其中「从数据里学规律」的那一类方法；深度学习是用多层神经网络做机器学习；大语言模型则是用深度学习训练出来的语言模型。</p>
+      <p>记住这个包含关系，后面看到「AI 会不会取代人」「大模型算不算 AI」这类问题时，就不会把不同层级的概念混在一起。</p>
+<div class="concept-columns"><div class="concept"><h3>机器学习</h3><p>从数据中学习规律，再用于预测或判断。</p></div><div class="concept"><h3>深度学习</h3><p>用多层神经网络做机器学习，擅长处理文字、图像、语音。</p></div><div class="concept"><h3>大语言模型</h3><p>用深度学习训练出的语言模型，按学到的语言规律生成文字。</p></div></div>
+      <h2>2. LLM：负责生成</h2>
+      <p>LLM（大语言模型）做的事，是根据上文预测下一个最可能出现的词，一句句生成回答。它擅长组织语言、改写、总结、按格式输出。</p>
+      <p>但它的知识来自训练数据，可能过时，也可能编造。所以它「会说」不等于「说对」，重要结论仍然需要人核查。</p>
+      <h2>3. RAG：先找证据，再回答</h2>
+      <p>RAG（检索增强生成）解决的是「模型不知道你的资料」这个问题：先把相关资料找出来，再让模型基于这些资料回答。</p>
+      <p>流程是固定的四步：检索资料 → 取相关片段 → 放入上下文 → 基于证据回答。回答的依据来自你给的材料，不是模型凭记忆编的。</p>
+<div class="flow" role="list" aria-label="流程示意"><span class="flow-node">检索资料</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-node">取相关片段</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-node">放入上下文</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-node">基于证据回答</span></div>
+      <h2>4. Agent：会规划、会用工具</h2>
+      <p>Agent（智能体）比一次问答多做了一件事：它会判断下一步该做什么，调用工具去执行，看到结果后再决定继续还是收尾。</p>
+      <p>这个循环叫 Agent Loop：思考 → 工具调用 → 观察结果 → 再决策 → 最终回答。工具可以是检索、计算、查数据库、读写文件；正因为有观察和再决策，它能处理需要多步才能完成的任务。</p>
+<div class="flow" role="list" aria-label="流程示意"><span class="flow-node">思考</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-node">工具调用</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-node">观察结果</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-node">再决策</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-node">最终回答</span></div>
+      <h2>5. 检索方式对比</h2>
+      <p>关键词检索（grep 类）：按字面精确匹配关键词或标识符，快、准、可解释，但换个说法就搜不到。</p>
+      <p>向量语义检索：把文字转成向量，按语义相似度找内容，意思相近但用词不同的内容也能命中，但可能不够精确。</p>
+      <p>混合检索：两路一起召回，再用 Reranker 重排，兼顾准确和覆盖面，是目前常见的工程做法。</p>
+<table class="status-table"><thead><tr><th>检索方式</th><th>特点</th><th>适合的场景</th></tr></thead><tbody><tr><td>关键词 / grep</td><td>字面精确匹配，速度快、可解释</td><td>查代码、查专有名词、查编号</td></tr><tr><td>向量语义检索</td><td>按语义相似度召回，容错高</td><td>问法口语化、资料表述不统一</td></tr><tr><td>混合检索 + Reranker</td><td>两路召回后重排，准确与覆盖兼顾</td><td>正式的知识库问答</td></tr></tbody></table>
+      <h2>6. 三者怎么衔接</h2>
+      <p>一句话分工：LLM 负责生成，RAG 负责提供证据，Agent 负责规划和调用工具、把多步流程串起来。</p>
+      <p>典型组合是 Agentic RAG：Agent 先判断要不要查资料，调用检索工具（可能是关键词、向量或混合检索），拿到片段后放进上下文，再让 LLM 组织回答；如果信息不够，它会再检索一轮。</p>
+    </section>
+
+    <section class="card">
+      <h2>案例</h2>
+        <div class="case-card"><h3>RAG 案例</h3><p>先从你的个人笔记里找出与问题相关的段落，再让模型只基于这些段落回答，回答里能说明依据来自哪段笔记。</p></div>
+        <div class="case-card"><h3>Agent 案例</h3><p>模型先判断要查资料，调用检索工具，看到结果后发现还需要算一个数值，于是调用计算器，最后把检索内容和计算结果组织成回答。</p></div>
+    </section>
+
+    <section class="exercises-section">
+      <h2>练习题（共 7 题）</h2>
+      <p class="small muted">先自己做一遍，再点「显示答案与解析」对照。题目本身不自动判分，答完可点「我答对了 / 我答错了」记录自评。</p>
+      <div class="exercises">
+<article class="q-card" data-qid="m3-q1" data-type="single" data-module="section-3">
+<div class="q-head"><span class="q-index">第 1 题</span><span class="q-type">单选题</span><span class="q-result" data-role="result"></span></div>
+  <p class="q-stem">RAG 的主要作用是？</p>
+  <ul class="q-options">
+      <li><button type="button" class="q-option" data-key="0"><span class="opt-key">A</span><span class="opt-text">让模型运行得更快</span></button></li>
+      <li><button type="button" class="q-option" data-key="1"><span class="opt-key">B</span><span class="opt-text">先检索相关资料，再基于证据回答</span></button></li>
+      <li><button type="button" class="q-option" data-key="2"><span class="opt-key">C</span><span class="opt-text">完全替代语言模型</span></button></li>
+      <li><button type="button" class="q-option" data-key="3"><span class="opt-key">D</span><span class="opt-text">保存用户答题进度</span></button></li>
+  </ul>
+  <div class="q-actions">
+    <button type="button" class="btn btn-ghost q-reveal" data-role="reveal" aria-expanded="false">显示答案与解析</button>
+    <div class="q-selfmark" data-role="selfmark" hidden>
+      <span>自评：</span>
+      <button type="button" data-mark="correct">我答对了</button>
+      <button type="button" data-mark="wrong">我答错了</button>
+    </div>
+  </div>
+  <div class="q-answer" data-role="answer" hidden>
+    <p class="q-correct">正确答案：B</p>
+    <p class="q-analysis">解析：RAG 把检索到的资料作为回答依据，减少模型凭记忆编造内容。</p>
+  </div>
+</article>
+<article class="q-card" data-qid="m3-q2" data-type="single" data-module="section-3">
+<div class="q-head"><span class="q-index">第 2 题</span><span class="q-type">单选题</span><span class="q-result" data-role="result"></span></div>
+  <p class="q-stem">Agent Loop 里「观察到工具返回的结果」之后，通常下一步是？</p>
+  <ul class="q-options">
+      <li><button type="button" class="q-option" data-key="0"><span class="opt-key">A</span><span class="opt-text">直接结束流程</span></button></li>
+      <li><button type="button" class="q-option" data-key="1"><span class="opt-key">B</span><span class="opt-text">根据观察结果再决策，必要时继续调用工具</span></button></li>
+      <li><button type="button" class="q-option" data-key="2"><span class="opt-key">C</span><span class="opt-text">删除历史记录</span></button></li>
+      <li><button type="button" class="q-option" data-key="3"><span class="opt-key">D</span><span class="opt-text">重新安装模型</span></button></li>
+  </ul>
+  <div class="q-actions">
+    <button type="button" class="btn btn-ghost q-reveal" data-role="reveal" aria-expanded="false">显示答案与解析</button>
+    <div class="q-selfmark" data-role="selfmark" hidden>
+      <span>自评：</span>
+      <button type="button" data-mark="correct">我答对了</button>
+      <button type="button" data-mark="wrong">我答错了</button>
+    </div>
+  </div>
+  <div class="q-answer" data-role="answer" hidden>
+    <p class="q-correct">正确答案：B</p>
+    <p class="q-analysis">解析：Agent 会根据观察到的结果判断任务是否完成，没完成就继续规划和调用工具。</p>
+  </div>
+</article>
+<article class="q-card" data-qid="m3-q3" data-type="judge" data-module="section-3">
+<div class="q-head"><span class="q-index">第 3 题</span><span class="q-type">判断题</span><span class="q-result" data-role="result"></span></div>
+  <p class="q-stem">LLM 生成的内容可能不准确，需要人工核查。</p>
+  <ul class="q-options">
+      <li><button type="button" class="q-option" data-key="0"><span class="opt-key">对</span><span class="opt-text">正确</span></button></li>
+      <li><button type="button" class="q-option" data-key="1"><span class="opt-key">错</span><span class="opt-text">错误</span></button></li>
+  </ul>
+  <div class="q-actions">
+    <button type="button" class="btn btn-ghost q-reveal" data-role="reveal" aria-expanded="false">显示答案与解析</button>
+    <div class="q-selfmark" data-role="selfmark" hidden>
+      <span>自评：</span>
+      <button type="button" data-mark="correct">我答对了</button>
+      <button type="button" data-mark="wrong">我答错了</button>
+    </div>
+  </div>
+  <div class="q-answer" data-role="answer" hidden>
+    <p class="q-correct">正确 / 错误：正确</p>
+    <p class="q-analysis">解析：模型按语言规律生成内容，可能出现错误或过时信息，重要结论需核查。</p>
+  </div>
+</article>
+<article class="q-card" data-qid="m3-q4" data-type="judge" data-module="section-3">
+<div class="q-head"><span class="q-index">第 4 题</span><span class="q-type">判断题</span><span class="q-result" data-role="result"></span></div>
+  <p class="q-stem">向量检索只能按字面关键词精确匹配。</p>
+  <ul class="q-options">
+      <li><button type="button" class="q-option" data-key="0"><span class="opt-key">对</span><span class="opt-text">正确</span></button></li>
+      <li><button type="button" class="q-option" data-key="1"><span class="opt-key">错</span><span class="opt-text">错误</span></button></li>
+  </ul>
+  <div class="q-actions">
+    <button type="button" class="btn btn-ghost q-reveal" data-role="reveal" aria-expanded="false">显示答案与解析</button>
+    <div class="q-selfmark" data-role="selfmark" hidden>
+      <span>自评：</span>
+      <button type="button" data-mark="correct">我答对了</button>
+      <button type="button" data-mark="wrong">我答错了</button>
+    </div>
+  </div>
+  <div class="q-answer" data-role="answer" hidden>
+    <p class="q-correct">正确 / 错误：错误</p>
+    <p class="q-analysis">解析：向量检索按语义相似度找内容，意思相近但用词不同的内容也可能被匹配到。</p>
+  </div>
+</article>
+<article class="q-card" data-qid="m3-q5" data-type="blank" data-module="section-3">
+<div class="q-head"><span class="q-index">第 5 题</span><span class="q-type">填空题</span><span class="q-result" data-role="result"></span></div>
+  <p class="q-stem q-stem-blank">RAG 流程：检索资料 → 取出相关片段 → 放入<input class="q-input" type="text" data-idx="0" aria-label="第 1 空" placeholder="填空 1" autocomplete="off"> → 基于证据回答。</p>
+  <div class="q-actions">
+    <button type="button" class="btn btn-ghost q-reveal" data-role="reveal" aria-expanded="false">显示答案与解析</button>
+    <div class="q-selfmark" data-role="selfmark" hidden>
+      <span>自评：</span>
+      <button type="button" data-mark="correct">我答对了</button>
+      <button type="button" data-mark="wrong">我答错了</button>
+    </div>
+  </div>
+  <div class="q-answer" data-role="answer" hidden>
+    <p class="q-correct">参考答案：上下文（模型输入 / 提示词）</p>
+    <p class="q-analysis">解析：检索到的片段会和问题一起交给模型，作为回答的依据。</p>
+  </div>
+</article>
+<article class="q-card" data-qid="m3-q6" data-type="sort" data-module="section-3">
+<div class="q-head"><span class="q-index">第 6 题</span><span class="q-type">流程排序题</span><span class="q-result" data-role="result"></span></div>
+  <p class="q-stem">把 Agent Loop 的步骤按正确顺序排列。</p>
+  <div class="q-sort" data-role="sort">
+      <button type="button" class="q-sort-item" data-key="2">观察结果</button>
+      <button type="button" class="q-sort-item" data-key="0">思考决策</button>
+      <button type="button" class="q-sort-item" data-key="4">给出最终回答</button>
+      <button type="button" class="q-sort-item" data-key="1">调用工具</button>
+      <button type="button" class="q-sort-item" data-key="3">再决策</button>
+  </div>
+  <p class="small muted">按顺序依次点击上面的步骤，第 1 次点击是第 ① 步，点错了可以再点一次取消。</p>
+  <div class="q-actions">
+    <button type="button" class="btn btn-ghost q-reveal" data-role="reveal" aria-expanded="false">显示答案与解析</button>
+    <div class="q-selfmark" data-role="selfmark" hidden>
+      <span>自评：</span>
+      <button type="button" data-mark="correct">我答对了</button>
+      <button type="button" data-mark="wrong">我答错了</button>
+    </div>
+  </div>
+  <div class="q-answer" data-role="answer" hidden>
+    <p class="q-correct">正确顺序：① 思考决策 → ② 调用工具 → ③ 观察结果 → ④ 再决策 → ⑤ 给出最终回答</p>
+    <p class="q-analysis">解析：先想下一步做什么，再调用工具，看到结果后判断是否继续，任务完成后给出最终回答。</p>
+  </div>
+</article>
+<article class="q-card" data-qid="m3-q7" data-type="match" data-module="section-3">
+<div class="q-head"><span class="q-index">第 7 题</span><span class="q-type">匹配题</span><span class="q-result" data-role="result"></span></div>
+  <p class="q-stem">判断下列环节属于哪一部分。</p>
+  <table class="q-match">
+    <thead><tr><th>左侧</th><th>右侧（请选择对应项）</th></tr></thead>
+    <tbody>
+    <tr><td>根据用户问题规划下一步动作</td><td><select class="q-match-select" data-idx="0" aria-label="为「根据用户问题规划下一步动作」选择对应项"><option value="">请选择</option><option value="0">Agent 规划</option><option value="1">RAG 检索</option><option value="2">LLM</option><option value="3">工具调用</option></select></td></tr>
+    <tr><td>从资料库里找相关段落</td><td><select class="q-match-select" data-idx="1" aria-label="为「从资料库里找相关段落」选择对应项"><option value="">请选择</option><option value="0">Agent 规划</option><option value="1">RAG 检索</option><option value="2">LLM</option><option value="3">工具调用</option></select></td></tr>
+    <tr><td>把检索到的文字组织成回答</td><td><select class="q-match-select" data-idx="2" aria-label="为「把检索到的文字组织成回答」选择对应项"><option value="">请选择</option><option value="0">Agent 规划</option><option value="1">RAG 检索</option><option value="2">LLM</option><option value="3">工具调用</option></select></td></tr>
+    <tr><td>调用天气、计算器等外部能力</td><td><select class="q-match-select" data-idx="3" aria-label="为「调用天气、计算器等外部能力」选择对应项"><option value="">请选择</option><option value="0">Agent 规划</option><option value="1">RAG 检索</option><option value="2">LLM</option><option value="3">工具调用</option></select></td></tr>
+    </tbody>
+  </table>
+  <div class="q-actions">
+    <button type="button" class="btn btn-ghost q-reveal" data-role="reveal" aria-expanded="false">显示答案与解析</button>
+    <div class="q-selfmark" data-role="selfmark" hidden>
+      <span>自评：</span>
+      <button type="button" data-mark="correct">我答对了</button>
+      <button type="button" data-mark="wrong">我答错了</button>
+    </div>
+  </div>
+  <div class="q-answer" data-role="answer" hidden>
+    <p class="q-correct">正确对应：根据用户问题规划下一步动作 → Agent 规划；从资料库里找相关段落 → RAG 检索；把检索到的文字组织成回答 → LLM；调用天气、计算器等外部能力 → 工具调用</p>
+    <p class="q-analysis">解析：规划和再决策属于 Agent；找资料属于 RAG 检索；组织语言属于 LLM；外部能力属于工具调用。</p>
+  </div>
+</article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>模块小结</h2>
+      <p>LLM 负责生成，RAG 负责先找证据再回答，Agent 负责规划和调用工具、循环推进。三者按流程衔接，各有分工，不是互相替代的关系。</p>
+    </section>
+
+    <nav class="footer-nav" aria-label="模块间导航">
+      <div class="nav-group"><a class="btn btn-plain" href="section-2.html">← 模块二：提示词写作</a></div>
+      <div class="nav-group"><a class="btn btn-ghost" href="index.html">返回首页</a></div>
+      <div class="nav-group"><a class="btn btn-plain" href="section-4.html">模块四：技术栈与项目方向 →</a></div>
+    </nav>
+  </main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>本网页在本机浏览器离线运行，不登录、不联网、不上传任何数据。课程内容存在网页文件中，学习记录保存在当前电脑的浏览器里，可随时导出备份。</p>
+  </div>
+</footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
