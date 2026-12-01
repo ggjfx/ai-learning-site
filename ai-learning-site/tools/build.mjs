@@ -213,14 +213,17 @@ ${body}
 function renderIndex() {
   const cards = COURSE.modules
     .map(
-      (m) => `      <a class="module-card" href="${m.id}.html" data-module-card="${m.id}">
-        <span class="card-no">${esc(m.no)}</span>
+      (m, i) => `      <a class="module-card" href="${m.id}.html" data-module-card="${m.id}">
+        <span class="card-no">第 ${i + 1} 关 · ${esc(m.no)}</span>
         <h3>${esc(m.title)}</h3>
         <p class="card-goal">${esc(m.action)}：${esc(m.lead)}</p>
+        <p class="card-stars"><span class="level-stars" data-role="card-stars" aria-label="关卡星级">☆☆☆</span><span class="card-stars-note" data-role="card-stars-note">未通关</span></p>
         <p class="card-foot">
           <span class="badge" data-status="not_started" data-role="card-status">未开始</span>
           <span data-role="card-progress">0 / ${m.exercises.length} 题</span>
         </p>
+        <span class="card-lock" data-role="card-lock" hidden>先通关上一关，再闯这一关</span>
+        <span class="card-cta" data-role="card-cta">开始闯关 →</span>
       </a>`
     )
     .join('\n');
@@ -255,10 +258,19 @@ function renderIndex() {
         <span class="badge soft">不联网</span>
         <span class="badge soft">不上传数据</span>
       </div>
+      <div class="level-overview" data-role="level-overview">
+        <div class="level-overview-head">
+          <span class="level-overview-title">闯关进度</span>
+          <span class="level-overview-num"><strong data-role="overview-count">0 / ${COURSE.modules.length} 关</strong> · <span data-role="overview-stars">0 / ${COURSE.modules.length * 3} 星</span></span>
+        </div>
+        <div class="level-bar"><span class="level-bar-fill" data-role="overview-bar"></span></div>
+        <p class="small muted">每关 ${COURSE.modules.map((m) => m.exercises.length).join('、')} 题：全部题显示过答案（或手动标记完成）即通关；通关后按自评正确率给星，≥90% 三星、≥70% 两星、其余一星。</p>
+      </div>
     </section>
 
     <section>
-      <h2>四个学习模块</h2>
+      <h2>闯关地图：四个关卡</h2>
+      <p class="small muted">按顺序闯关最省力：通关一关点亮星星，再进下一关。页面不锁死，任何时候都能回看任意一关。</p>
       <div class="grid grid-4">
 ${cards}
       </div>
@@ -280,6 +292,22 @@ ${planItems}
     </section>
 
     <section class="card">
+      <h2>学习曲线</h2>
+      <p class="small muted">按「首次显示答案的时间」按天累计，看看自己这几天一共学了多少。</p>
+      <div class="chart" data-role="chart">
+        <p class="chart-empty" data-role="chart-empty">还没有学习记录：完成第一道题后，这里会画出你的学习曲线。</p>
+        <div class="chart-canvas" data-role="chart-canvas" hidden></div>
+        <p class="chart-caption" data-role="chart-caption" hidden></p>
+      </div>
+      <ul class="chart-stats">
+        <li>学习天数 <strong data-role="stat-days">0</strong> 天</li>
+        <li>累计完成 <strong data-role="stat-total">0</strong> 题</li>
+        <li>日均 <strong data-role="stat-average">0</strong> 题</li>
+      </ul>
+      <p class="small muted chart-tip">曲线只统计本机浏览器里的记录；导出备份再恢复后，曲线会一起回来。</p>
+    </section>
+
+    <section class="card">
       <h2>本地数据说明</h2>
       <ul>
         <li>课程内容（文章、题目、选项、解析）保存在本文件夹的网页文件里；</li>
@@ -295,7 +323,7 @@ ${planItems}
     bodyAttrs: ' data-page="index"',
     activeId: 'index',
     content,
-    scripts: ['js/data.js', 'js/store.js', 'js/questions.js', 'js/main.js']
+    scripts: ['js/data.js', 'js/store.js', 'js/questions.js', 'js/level.js', 'js/chart.js', 'js/main.js']
   });
 }
 
@@ -331,9 +359,14 @@ function renderModule(mod, idx) {
     : '<a class="btn btn-plain" href="data-backup.html">前往本地记录与备份 →</a>';
 
   const content = `    <section class="module-hero">
-      <p class="eyebrow">${esc(mod.no)} / 共 ${COURSE.modules.length} 个模块 · 核心动作：${esc(mod.action)}</p>
+      <p class="eyebrow">第 ${idx + 1} 关 / 共 ${COURSE.modules.length} 关 · ${esc(mod.no)} · 核心动作：${esc(mod.action)}</p>
       <h1>${esc(mod.title)}</h1>
       <p>${esc(mod.lead)}</p>
+      <div class="level-strip">
+        <span class="lvl-badge" data-role="module-level">第 ${idx + 1} 关</span>
+        <span class="level-stars" data-role="module-stars" aria-label="关卡星级">☆☆☆</span>
+        <span class="level-cond" data-role="module-cond">通关条件：本关 ${mod.exercises.length} 题全部显示过答案（已完成 0 / ${mod.exercises.length} 题）</span>
+      </div>
       <div class="module-meta">
         <span class="badge" data-status="not_started" data-role="module-status">未开始</span>
         <span data-role="module-progress">已完成 0 / ${mod.exercises.length} 题</span>
@@ -384,7 +417,7 @@ ${questions}
     bodyAttrs: ` data-page="module" data-module="${mod.id}"`,
     activeId: mod.id,
     content,
-    scripts: ['js/data.js', 'js/store.js', 'js/questions.js', 'js/main.js']
+    scripts: ['js/data.js', 'js/store.js', 'js/questions.js', 'js/level.js', 'js/main.js']
   });
 }
 

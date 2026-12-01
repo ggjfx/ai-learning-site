@@ -34,46 +34,67 @@
         <span class="badge soft">不联网</span>
         <span class="badge soft">不上传数据</span>
       </div>
+      <div class="level-overview" data-role="level-overview">
+        <div class="level-overview-head">
+          <span class="level-overview-title">闯关进度</span>
+          <span class="level-overview-num"><strong data-role="overview-count">0 / 4 关</strong> · <span data-role="overview-stars">0 / 12 星</span></span>
+        </div>
+        <div class="level-bar"><span class="level-bar-fill" data-role="overview-bar"></span></div>
+        <p class="small muted">每关 6、6、7、6 题：全部题显示过答案（或手动标记完成）即通关；通关后按自评正确率给星，≥90% 三星、≥70% 两星、其余一星。</p>
+      </div>
     </section>
 
     <section>
-      <h2>四个学习模块</h2>
+      <h2>闯关地图：四个关卡</h2>
+      <p class="small muted">按顺序闯关最省力：通关一关点亮星星，再进下一关。页面不锁死，任何时候都能回看任意一关。</p>
       <div class="grid grid-4">
       <a class="module-card" href="section-1.html" data-module-card="section-1">
-        <span class="card-no">模块一</span>
+        <span class="card-no">第 1 关 · 模块一</span>
         <h3>认识生活中的 AI，建立正确认知</h3>
         <p class="card-goal">识别与判断：帮你看清哪些场景真的用到了 AI、哪些只是普通软件功能，并理解 AI 的能力边界。</p>
+        <p class="card-stars"><span class="level-stars" data-role="card-stars" aria-label="关卡星级">☆☆☆</span><span class="card-stars-note" data-role="card-stars-note">未通关</span></p>
         <p class="card-foot">
           <span class="badge" data-status="not_started" data-role="card-status">未开始</span>
           <span data-role="card-progress">0 / 6 题</span>
         </p>
+        <span class="card-lock" data-role="card-lock" hidden>先通关上一关，再闯这一关</span>
+        <span class="card-cta" data-role="card-cta">开始闯关 →</span>
       </a>
       <a class="module-card" href="section-2.html" data-module-card="section-2">
-        <span class="card-no">模块二</span>
+        <span class="card-no">第 2 关 · 模块二</span>
         <h3>AI 基础话术与简单提示词</h3>
         <p class="card-goal">表达与改写：训练你把模糊的想法，变成清楚、可执行的指令，让 AI 少猜、一次就给到能用的结果。</p>
+        <p class="card-stars"><span class="level-stars" data-role="card-stars" aria-label="关卡星级">☆☆☆</span><span class="card-stars-note" data-role="card-stars-note">未通关</span></p>
         <p class="card-foot">
           <span class="badge" data-status="not_started" data-role="card-status">未开始</span>
           <span data-role="card-progress">0 / 6 题</span>
         </p>
+        <span class="card-lock" data-role="card-lock" hidden>先通关上一关，再闯这一关</span>
+        <span class="card-cta" data-role="card-cta">开始闯关 →</span>
       </a>
       <a class="module-card" href="section-3.html" data-module-card="section-3">
-        <span class="card-no">模块三</span>
+        <span class="card-no">第 3 关 · 模块三</span>
         <h3>理解 LLM、RAG、Agent 基础流程与工作流</h3>
         <p class="card-goal">流程理解与关系梳理：看懂大模型、知识库问答、智能体各自负责什么，以及它们是怎么衔接起来的。</p>
+        <p class="card-stars"><span class="level-stars" data-role="card-stars" aria-label="关卡星级">☆☆☆</span><span class="card-stars-note" data-role="card-stars-note">未通关</span></p>
         <p class="card-foot">
           <span class="badge" data-status="not_started" data-role="card-status">未开始</span>
           <span data-role="card-progress">0 / 7 题</span>
         </p>
+        <span class="card-lock" data-role="card-lock" hidden>先通关上一关，再闯这一关</span>
+        <span class="card-cta" data-role="card-cta">开始闯关 →</span>
       </a>
       <a class="module-card" href="section-4.html" data-module-card="section-4">
-        <span class="card-no">模块四</span>
+        <span class="card-no">第 4 关 · 模块四</span>
         <h3>AI 技术栈与实战项目方向</h3>
         <p class="card-goal">选型认知：了解一个 AI 小项目通常由哪些组件组成，以及有哪些可以上手实践的方向。</p>
+        <p class="card-stars"><span class="level-stars" data-role="card-stars" aria-label="关卡星级">☆☆☆</span><span class="card-stars-note" data-role="card-stars-note">未通关</span></p>
         <p class="card-foot">
           <span class="badge" data-status="not_started" data-role="card-status">未开始</span>
           <span data-role="card-progress">0 / 6 题</span>
         </p>
+        <span class="card-lock" data-role="card-lock" hidden>先通关上一关，再闯这一关</span>
+        <span class="card-cta" data-role="card-cta">开始闯关 →</span>
       </a>
       </div>
     </section>
@@ -121,6 +142,22 @@
     </section>
 
     <section class="card">
+      <h2>学习曲线</h2>
+      <p class="small muted">按「首次显示答案的时间」按天累计，看看自己这几天一共学了多少。</p>
+      <div class="chart" data-role="chart">
+        <p class="chart-empty" data-role="chart-empty">还没有学习记录：完成第一道题后，这里会画出你的学习曲线。</p>
+        <div class="chart-canvas" data-role="chart-canvas" hidden></div>
+        <p class="chart-caption" data-role="chart-caption" hidden></p>
+      </div>
+      <ul class="chart-stats">
+        <li>学习天数 <strong data-role="stat-days">0</strong> 天</li>
+        <li>累计完成 <strong data-role="stat-total">0</strong> 题</li>
+        <li>日均 <strong data-role="stat-average">0</strong> 题</li>
+      </ul>
+      <p class="small muted chart-tip">曲线只统计本机浏览器里的记录；导出备份再恢复后，曲线会一起回来。</p>
+    </section>
+
+    <section class="card">
       <h2>本地数据说明</h2>
       <ul>
         <li>课程内容（文章、题目、选项、解析）保存在本文件夹的网页文件里；</li>
@@ -140,6 +177,8 @@
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/questions.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/chart.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

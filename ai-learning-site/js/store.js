@@ -108,7 +108,11 @@
   }
 
   function markRevealed(qid, revealed) {
-    return updateQuestion(qid, { revealed: !!revealed });
+    var rec = getQuestion(qid) || {};
+    var patch = { revealed: !!revealed };
+    // 首次显示答案的时间单独记录，之后重复展开不会漂移，学习曲线据此统计
+    if (revealed && !rec.revealedAt) patch.revealedAt = nowIso();
+    return updateQuestion(qid, patch);
   }
 
   function setAnswer(qid, answer) {
@@ -215,6 +219,88 @@
     return STATUS_LABEL[status] || '未开始';
   }
 
+  /* ---------- 闯关：关卡序号、星级、解锁 ---------- */
+
+  function levelIndex(moduleId) {
+    var list = (course() && course().modules) || [];
+    for (var i = 0; i < list.length; i += 1) if (list[i].id === moduleId) return i + 1;
+    return 0;
+  }
+
+  function starFor(correct, wrong) {
+    var judged = correct + wrong;
+    if (judged === 0) return 1; // 通关但没自评，保底 1 星
+    var rate = correct / judged;
+    if (rate >= 0.9) return 3;
+    if (rate >= 0.7) return 2;
+    return 1;
+  }
+
+  function moduleStats(moduleId) {
+    var m = moduleById(moduleId);
+    if (!m) return null;
+    var state = read();
+    var revealed = 0;
+    var correct = 0;
+    var wrong = 0;
+    m.exercises.forEach(function (q) {
+      var rec = state.questions[q.id];
+      if (!rec) return;
+      if (rec.revealed) revealed += 1;
+      if (rec.selfMark === 'correct') correct += 1;
+      else if (rec.selfMark === 'wrong') wrong += 1;
+    });
+    var status = computeStatus(moduleId);
+    var completed = status === 'completed';
+    return {
+      id: moduleId,
+      index: levelIndex(moduleId),
+      total: m.exercises.length,
+      revealed: revealed,
+      correct: correct,
+      wrong: wrong,
+      status: status,
+      completed: completed,
+      stars: completed ? starFor(correct, wrong) : 0
+    };
+  }
+
+  function isUnlocked(moduleId) {
+    var idx = levelIndex(moduleId);
+    if (!idx) return false;
+    if (idx === 1) return true;
+    var list = course().modules;
+    var prev = list[idx - 2];
+    return !!prev && computeStatus(prev.id) === 'completed';
+  }
+
+  function levelSummary() {
+    var mods = (course() && course().modules) || [];
+    return mods.map(function (m) {
+      var s = moduleStats(m.id);
+      s.unlocked = isUnlocked(m.id);
+      return s;
+    });
+  }
+
+  /* ---------- 学习曲线：按首次显示答案时间的时间线 ---------- */
+
+  function timeline() {
+    var state = read();
+    var out = [];
+    Object.keys(state.questions).forEach(function (qid) {
+      var rec = state.questions[qid];
+      if (!rec || !rec.revealed) return;
+      var at = rec.revealedAt || rec.updatedAt;
+      if (!at) return;
+      out.push({ qid: qid, at: String(at) });
+    });
+    out.sort(function (a, b) {
+      return a.at < b.at ? -1 : a.at > b.at ? 1 : 0;
+    });
+    return out;
+  }
+
   /* ---------- 页面渲染 ---------- */
 
   function setBadge(el, status) {
@@ -294,6 +380,11 @@
     isManualComplete: isManualComplete,
     answeredCount: answeredCount,
     statusLabel: statusLabel,
+    levelIndex: levelIndex,
+    moduleStats: moduleStats,
+    isUnlocked: isUnlocked,
+    levelSummary: levelSummary,
+    timeline: timeline,
     renderHome: renderHome,
     refreshModuleHeader: refreshModuleHeader,
     lastVisit: lastVisit,
