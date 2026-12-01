@@ -1,6 +1,8 @@
 /* store.js · 本地学习记录
  * 单一存储键：localStorage["ai-learn-progress-v1"]
  * 状态规则：模块状态由「是否访问 / 是否答完 / 是否手动标记」推导，不单独冗余保存。
+ * 题目记录字段：revealed / answer / selfMark / correct(客观题判分) / revealedAt / updatedAt。
+ * 笔记：state.notes = [{ id, moduleId, text, createdAt }]。
  */
 (function (root) {
   'use strict';
@@ -14,7 +16,7 @@
   }
 
   function blankState() {
-    return { version: 1, moduleStatus: {}, questions: {}, lastVisit: null, updatedAt: null };
+    return { version: 1, moduleStatus: {}, questions: {}, notes: [], lastVisit: null, updatedAt: null };
   }
 
   function normalize(raw) {
@@ -31,6 +33,20 @@
         var v = raw.questions[k];
         if (v && typeof v === 'object') state.questions[k] = v;
       });
+    }
+    if (Array.isArray(raw.notes)) {
+      state.notes = raw.notes
+        .filter(function (n) {
+          return n && typeof n === 'object' && typeof n.text === 'string' && n.text.trim() !== '';
+        })
+        .map(function (n) {
+          return {
+            id: typeof n.id === 'string' ? n.id : 'note-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            moduleId: typeof n.moduleId === 'string' ? n.moduleId : '',
+            text: String(n.text),
+            createdAt: n.createdAt || null
+          };
+        });
     }
     if (raw.lastVisit && typeof raw.lastVisit === 'object') state.lastVisit = raw.lastVisit;
     if (raw.updatedAt) state.updatedAt = raw.updatedAt;
@@ -123,9 +139,43 @@
     return updateQuestion(qid, { selfMark: mark || null });
   }
 
+  /* 客观题（选择/判断/匹配/排序）提交后的自动判分结果 */
+  function markObjective(qid, correct) {
+    return updateQuestion(qid, { correct: correct === true || correct === false ? correct : null });
+  }
+
   function clearQuestion(qid) {
     var state = read();
     delete state.questions[qid];
+    write(state);
+  }
+
+  /* ---------- 阅读笔记 ---------- */
+
+  function getNotes() {
+    return read().notes.slice().sort(function (a, b) {
+      return String(a.createdAt || '') < String(b.createdAt || '') ? -1 : 1;
+    });
+  }
+
+  function addNote(moduleId, text) {
+    var state = read();
+    var note = {
+      id: 'note-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+      moduleId: moduleId || '',
+      text: String(text).trim(),
+      createdAt: nowIso()
+    };
+    state.notes.push(note);
+    write(state);
+    return note;
+  }
+
+  function removeNote(id) {
+    var state = read();
+    state.notes = state.notes.filter(function (n) {
+      return n.id !== id;
+    });
     write(state);
   }
 
@@ -247,8 +297,8 @@
       var rec = state.questions[q.id];
       if (!rec) return;
       if (rec.revealed) revealed += 1;
-      if (rec.selfMark === 'correct') correct += 1;
-      else if (rec.selfMark === 'wrong') wrong += 1;
+      if (rec.correct === true || rec.selfMark === 'correct') correct += 1;
+      else if (rec.correct === false || rec.selfMark === 'wrong') wrong += 1;
     });
     var status = computeStatus(moduleId);
     var completed = status === 'completed';
@@ -336,6 +386,10 @@
     if (progress && m) {
       progress.textContent = '已完成 ' + answeredCount(moduleId) + ' / ' + m.exercises.length + ' 题';
     }
+    var fill = document.querySelector('[data-role="section-progress-fill"]');
+    if (fill && m) {
+      fill.style.width = (answeredCount(moduleId) / m.exercises.length) * 100 + '%';
+    }
     var btn = document.querySelector('[data-role="toggle-complete"]');
     if (btn) {
       btn.textContent = isManualComplete(moduleId) ? '取消「已完成」标记' : '手动标记为已完成';
@@ -372,7 +426,11 @@
     markRevealed: markRevealed,
     setAnswer: setAnswer,
     setSelfMark: setSelfMark,
+    markObjective: markObjective,
     clearQuestion: clearQuestion,
+    getNotes: getNotes,
+    addNote: addNote,
+    removeNote: removeNote,
     visitModule: visitModule,
     computeStatus: computeStatus,
     refreshStatus: refreshStatus,

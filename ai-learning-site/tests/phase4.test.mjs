@@ -1,230 +1,184 @@
-/* 阶段四测试：本地记录、模块状态、首页今日计划联动、刷新与重启持久化
+/* 阶段四测试：本地记录 store.js 与首页 / 课程分类 / 章节页状态联动
  * 运行：node tests/phase4.test.mjs
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
 import { Suite, assert, assertEqual, summarize } from './lib/runner.mjs';
 import { Browser, tempProfile } from './lib/cdp.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const requireCjs = createRequire(import.meta.url);
-const COURSE = requireCjs(path.join(ROOT, 'js', 'data.js'));
 
-const suite = new Suite('阶段四 · 本地记录与今日计划');
+const suite = new Suite('阶段四 · 本地记录与状态联动');
 const profileDir = tempProfile('phase4');
-let port = 9400 + Math.floor(Math.random() * 300);
-let browser = new Browser({ profileDir, port });
+const browser = new Browser({ profileDir, port: 9900 + Math.floor(Math.random() * 300) });
 
-const readStore = `JSON.parse(localStorage.getItem('ai-learn-progress-v1') || '{}')`;
+let page = null;
 
-async function homeSnapshot(page) {
+async function open(file) {
+  if (page) await page.close();
+  page = await browser.openFile(path.join(ROOT, file));
+}
+
+async function planInfo() {
   return page.eval(`(function(){
-    var cards = [].map.call(document.querySelectorAll('.module-card'), function(c){
+    return [].map.call(document.querySelectorAll('.plan-item'), function (it) {
       return {
-        id: c.getAttribute('data-module-card'),
-        status: c.querySelector('[data-role="card-status"]').getAttribute('data-status'),
-        label: c.querySelector('[data-role="card-status"]').textContent.trim(),
-        progress: c.querySelector('[data-role="card-progress"]').textContent.trim(),
-        href: c.getAttribute('href')
+        id: it.getAttribute('data-plan-item'),
+        status: it.querySelector('[data-role="plan-status"]').getAttribute('data-status'),
+        label: it.querySelector('[data-role="plan-status"]').textContent.trim()
       };
     });
-    var plan = [].map.call(document.querySelectorAll('.plan-item'), function(p){
-      return {
-        id: p.getAttribute('data-plan-item'),
-        status: p.querySelector('[data-role="plan-status"]').getAttribute('data-status'),
-        progress: p.querySelector('[data-role="plan-progress"]').textContent.trim(),
-        href: p.querySelector('.plan-link').getAttribute('href'),
-        title: p.querySelector('.plan-title').textContent.trim()
-      };
-    });
-    return { cards: cards, plan: plan, stored: ${readStore} };
   })()`);
 }
 
-suite.test('首次打开首页：四个模块与今日计划均为「未开始」，进度 0 题', async () => {
-  await browser.start();
-  const page = await browser.openFile('index.html');
-  await page.eval('window.AIStore ? 1 : 0');
-  const snap = await homeSnapshot(page);
-  assertEqual(snap.cards.length, 4, '模块卡片数量');
-  assertEqual(snap.plan.length, 4, '今日计划条数');
-  snap.cards.forEach((c) => assertEqual(c.status, 'not_started', `${c.id} 初始状态`));
-  snap.plan.forEach((p) => {
-    assertEqual(p.status, 'not_started', `${p.id} 计划初始状态`);
-    assertEqual(p.progress, `0 / 6 题`.replace('6', String(COURSE.modules.find((m) => m.id === p.id).exercises.length)), `${p.id} 计划进度`);
-  });
-  assertEqual(snap.stored.version, undefined, '初始不应写入状态（未访问任何模块）');
-  await page.close();
-});
-
-suite.test('进入模块页后状态变「进行中」，返回首页同步显示', async () => {
-  const page = await browser.openFile('section-2.html');
-  const header = await page.eval(`(function(){
-    return {
-      status: document.querySelector('[data-role="module-status"]').getAttribute('data-status'),
-      label: document.querySelector('[data-role="module-status"]').textContent.trim(),
-      progress: document.querySelector('[data-role="module-progress"]').textContent.trim(),
-      stored: ${readStore}
-    };
-  })()`);
-  assertEqual(header.status, 'in_progress', '模块页状态徽标');
-  assertEqual(header.label, '进行中', '模块页状态文案');
-  assertEqual(header.progress, '已完成 0 / 6 题', '模块页进度文案');
-  const meta = header.stored.moduleStatus['section-2'];
-  assert(meta && meta.status === 'in_progress', '状态未写入本地');
-  assert(meta.firstVisitAt && meta.lastVisitAt, '访问时间未记录');
-  await page.close();
-
-  const home = await browser.openFile('index.html');
-  const snap = await homeSnapshot(home);
-  const card = snap.cards.find((c) => c.id === 'section-2');
-  const plan = snap.plan.find((p) => p.id === 'section-2');
-  assertEqual(card.status, 'in_progress', '首页模块卡片状态未同步');
-  assertEqual(plan.status, 'in_progress', '首页计划状态未同步');
-  assertEqual(snap.stored.lastVisit.moduleId, 'section-2', '最近访问模块未记录');
-  await home.close();
-});
-
-suite.test('答完全部题目后：模块自动「已完成」，首页计划同步，进度显示满分', async () => {
-  const page = await browser.openFile('section-1.html');
-  const info = await page.eval(`(function(){
-    [].forEach.call(document.querySelectorAll('.q-card'), function(card){
-      var btn = card.querySelector('.q-reveal');
-      if (btn.getAttribute('aria-expanded') === 'false') btn.click();
+async function stageInfo() {
+  return page.eval(`(function(){
+    return [].map.call(document.querySelectorAll('[data-role="stage"]'), function (s) {
+      return {
+        id: s.getAttribute('data-module'),
+        pct: s.querySelector('[data-role="stage-percent"]').textContent.trim(),
+        done: s.classList.contains('is-done'),
+        current: s.classList.contains('is-current')
+      };
     });
-    document.querySelector('[data-qid="m1-q1"] [data-mark="correct"]').click();
+  })()`);
+}
+
+async function cardInfo() {
+  return page.eval(`(function(){
+    return [].map.call(document.querySelectorAll('.course-card'), function (c) {
+      return {
+        id: c.getAttribute('data-module-card'),
+        unlocked: c.getAttribute('data-unlocked'),
+        stars: c.querySelector('[data-role="card-stars"]').textContent.trim(),
+        note: c.querySelector('[data-role="card-stars-note"]').textContent.trim(),
+        cta: c.querySelector('[data-role="card-cta"]').textContent.trim(),
+        lockVisible: !c.querySelector('[data-role="card-lock"]').hidden,
+        cleared: c.classList.contains('is-cleared')
+      };
+    });
+  })()`);
+}
+
+suite.test('全新状态：首页计划全未开始、路线 0%、功能卡汇总、开始按钮指向第一章', async () => {
+  await browser.start();
+  await open('index.html');
+  await page.waitFor(`document.querySelectorAll('.plan-item').length === 4`);
+  const plans = await planInfo();
+  for (const p of plans) assertEqual(p.status, 'not_started', p.id + ' 初始应为未开始');
+  const stages = await stageInfo();
+  for (const s of stages) assertEqual(s.pct, '0%', s.id + ' 初始进度应为 0%');
+  const feature = await page.eval(`document.querySelector('[data-feature="course"] [data-role="feature-status"]').textContent.trim()`);
+  assertEqual(feature, '已学 0 / 25 题', '功能卡汇总');
+  const heroHref = await page.eval(`document.querySelector('[data-role="hero-start"]').getAttribute('href')`);
+  assertEqual(heroHref, 'section-1.html', '开始按钮应指向第一章');
+});
+
+suite.test('访问章节页：模块状态变进行中、写 firstVisitAt / lastVisit', async () => {
+  await open('section-1.html');
+  await page.waitFor(`document.querySelector('[data-role="module-status"]')`);
+  const status = await page.eval(`document.querySelector('[data-role="module-status"]').getAttribute('data-status')`);
+  assertEqual(status, 'in_progress', '访问后应为进行中');
+  const prog = await page.eval(`document.querySelector('[data-role="module-progress"]').textContent.trim()`);
+  assertEqual(prog, '已完成 0 / 6 题', '章节进度文案');
+  const state = await page.eval(`JSON.parse(localStorage.getItem('ai-learn-progress-v1'))`);
+  assert(state.moduleStatus['section-1'] && state.moduleStatus['section-1'].firstVisitAt, '应记录 firstVisitAt');
+  assertEqual(state.lastVisit.moduleId, 'section-1', '应记录 lastVisit');
+});
+
+suite.test('首页与课程分类联动：计划状态同步、第一章未锁第二章锁', async () => {
+  await open('index.html');
+  await page.waitFor(`document.querySelectorAll('.plan-item').length === 4`);
+  const plans = await planInfo();
+  const p1 = plans.find((p) => p.id === 'section-1');
+  assertEqual(p1.status, 'in_progress', '计划项应联动为进行中');
+  const p2 = plans.find((p) => p.id === 'section-2');
+  assertEqual(p2.status, 'not_started', '未访问章节仍为未开始');
+
+  await open('courses.html');
+  await page.waitFor(`document.querySelectorAll('.course-card').length === 4`);
+  const cards = await cardInfo();
+  const c1 = cards.find((c) => c.id === 'section-1');
+  const c2 = cards.find((c) => c.id === 'section-2');
+  assertEqual(c1.unlocked, 'true', '第一关应解锁');
+  assert(!c1.lockVisible, '第一关不应显示锁提示');
+  assertEqual(c1.cta, '开始闯关 →', '第一关行动文案');
+  assertEqual(c1.stars, '☆☆☆', '未通关应为零星');
+  assertEqual(c2.unlocked, 'false', '第二关应未解锁');
+  assert(c2.lockVisible, '第二关应显示锁提示');
+  assertEqual(c2.cta, '先看一遍 →', '未解锁关卡文案');
+});
+
+suite.test('手动标记完成：状态完成、保底一星、下一关解锁、提示通关', async () => {
+  await open('section-1.html');
+  await page.waitFor(`document.querySelector('[data-role="toggle-complete"]')`);
+  await page.eval(`document.querySelector('[data-role="toggle-complete"]').click()`);
+  await page.waitFor(`document.querySelector('[data-role="module-status"]').getAttribute('data-status') === 'completed'`);
+  await page.waitFor(`!document.getElementById('toast').hidden`);
+  const toast = await page.eval(`document.getElementById('toast').textContent`);
+  assert(toast.includes('通关'), '应提示通关：' + toast);
+  const stars = await page.eval(`document.querySelector('[data-role="module-stars"]').textContent.trim()`);
+  assertEqual(stars, '★☆☆', '通关保底一星');
+
+  await open('courses.html');
+  await page.waitFor(`document.querySelectorAll('.course-card').length === 4`);
+  const cards = await cardInfo();
+  const c1 = cards.find((c) => c.id === 'section-1');
+  const c2 = cards.find((c) => c.id === 'section-2');
+  assert(c1.cleared, '第一关应显示已通关');
+  assertEqual(c1.note, '已通关 · 1 星', '通关说明');
+  assertEqual(c2.unlocked, 'true', '通关后第二关解锁');
+  assert(!c2.lockVisible, '第二关锁提示应隐藏');
+});
+
+suite.test('首页路线：完成章节 100%、未完成章节保持 0%、开始按钮跳到第二章', async () => {
+  await open('index.html');
+  await page.waitFor(`document.querySelectorAll('[data-role="stage"]').length === 4`);
+  const stages = await stageInfo();
+  const s1 = stages.find((s) => s.id === 'section-1');
+  const s2 = stages.find((s) => s.id === 'section-2');
+  assert(s1.done, '第一段应标记完成');
+  assertEqual(s1.pct, '0%', '只标记完成但未看答案时进度仍 0%');
+  assert(s2.current, '第二段应为当前阶段');
+  const heroHref = await page.eval(`document.querySelector('[data-role="hero-start"]').getAttribute('href')`);
+  assertEqual(heroHref, 'section-2.html', '开始按钮应指向第二章');
+  const heroText = await page.eval(`document.querySelector('[data-role="hero-start"]').textContent.trim()`);
+  assertEqual(heroText, '开始学习', '按钮文案');
+});
+
+suite.test('取消标记：回到进行中、星级清零、下一关重新锁定', async () => {
+  await open('section-1.html');
+  await page.waitFor(`document.querySelector('[data-role="toggle-complete"]')`);
+  await page.eval(`document.querySelector('[data-role="toggle-complete"]').click()`);
+  await page.waitFor(`document.querySelector('[data-role="module-status"]').getAttribute('data-status') === 'in_progress'`);
+  const stars = await page.eval(`document.querySelector('[data-role="module-stars"]').textContent.trim()`);
+  assertEqual(stars, '☆☆☆', '取消标记后星级清零');
+  await open('courses.html');
+  await page.waitFor(`document.querySelectorAll('.course-card').length === 4`);
+  const cards = await cardInfo();
+  assertEqual(cards.find((c) => c.id === 'section-2').unlocked, 'false', '第二关应重新锁定');
+});
+
+suite.test('AIStore API 冒烟：状态标签 / 模块统计 / 记录键名', async () => {
+  const api = await page.eval(`(function(){
     return {
-      status: document.querySelector('[data-role="module-status"]').getAttribute('data-status'),
-      progress: document.querySelector('[data-role="module-progress"]').textContent.trim(),
-      stored: ${readStore}
+      label: AIStore.statusLabel('in_progress'),
+      stats: AIStore.moduleStats('section-1'),
+      summary: AIStore.levelSummary().map(function(s){ return { id: s.id, unlocked: s.unlocked, stars: s.stars }; }),
+      key: AIStore.KEY,
+      available: AIStore.available()
     };
   })()`);
-  assertEqual(info.status, 'completed', '答完后模块状态应自动变为已完成');
-  assertEqual(info.progress, '已完成 6 / 6 题', '模块页进度文案');
-  assertEqual(info.stored.moduleStatus['section-1'].status, 'completed', '完成状态未写入本地');
-  assert(info.stored.moduleStatus['section-1'].completedAt, '完成时间未记录');
+  assertEqual(api.label, '进行中', '状态标签');
+  assertEqual(api.stats.total, 6, '模块总题数');
+  assertEqual(api.key, 'ai-learn-progress-v1', '存储键名');
+  assert(api.available, '本地存储应可用');
+  assert(api.summary[0].unlocked, '第一关解锁');
+  assert(!api.summary[1].unlocked, '第二关未解锁');
+  assertEqual(page.errors.length, 0, '页面脚本报错：' + page.errors.join('; '));
   await page.close();
-
-  const home = await browser.openFile('index.html');
-  const snap = await homeSnapshot(home);
-  const plan = snap.plan.find((p) => p.id === 'section-1');
-  assertEqual(plan.status, 'completed', '今日计划应同步为已完成');
-  assertEqual(plan.progress, '6 / 6 题', '首页计划进度');
-  const card = snap.cards.find((c) => c.id === 'section-1');
-  assertEqual(card.status, 'completed', '首页模块卡片状态');
-  await home.close();
-});
-
-suite.test('手动标记完成 / 取消：覆盖自动推导，且首页跟随变化', async () => {
-  const page = await browser.openFile('section-4.html');
-  const before = await page.eval(`document.querySelector('[data-role="module-status"]').getAttribute('data-status')`);
-  assertEqual(before, 'in_progress', '未答完时应为进行中');
-
-  const afterMark = await page.eval(`(function(){
-    document.querySelector('[data-role="toggle-complete"]').click();
-    return {
-      status: document.querySelector('[data-role="module-status"]').getAttribute('data-status'),
-      btnText: document.querySelector('[data-role="toggle-complete"]').textContent.trim(),
-      stored: ${readStore}
-    };
-  })()`);
-  assertEqual(afterMark.status, 'completed', '手动标记后应为已完成');
-  assert(afterMark.btnText.includes('取消'), '按钮文案应变为取消标记');
-  assertEqual(afterMark.stored.moduleStatus['section-4'].status, 'completed', '手动完成未写入');
-  assertEqual(afterMark.stored.moduleStatus['section-4'].manual, true, 'manual 标记未写入');
-
-  const home = await browser.openFile('index.html');
-  const snap = await homeSnapshot(home);
-  assertEqual(snap.plan.find((p) => p.id === 'section-4').status, 'completed', '首页计划未跟随手动完成');
-  await home.close();
-
-  const page2 = await browser.openFile('section-4.html');
-  const afterCancel = await page2.eval(`(function(){
-    document.querySelector('[data-role="toggle-complete"]').click();
-    return {
-      status: document.querySelector('[data-role="module-status"]').getAttribute('data-status'),
-      stored: ${readStore}
-    };
-  })()`);
-  assertEqual(afterCancel.status, 'in_progress', '取消标记后应回到进行中');
-  assertEqual(afterCancel.stored.moduleStatus['section-4'].manual, false, 'manual 应为 false');
-  await page2.close();
-});
-
-suite.test('刷新后状态、进度、最近访问均保留', async () => {
-  const page = await browser.openFile('index.html');
-  await page.reload();
-  const snap = await homeSnapshot(page);
-  assertEqual(snap.cards.find((c) => c.id === 'section-1').status, 'completed', '刷新后完成状态丢失');
-  assertEqual(snap.cards.find((c) => c.id === 'section-2').status, 'in_progress', '刷新后进行中状态丢失');
-  assertEqual(snap.cards.find((c) => c.id === 'section-4').status, 'in_progress', '刷新后取消标记状态不正确');
-  assertEqual(snap.plan.find((p) => p.id === 'section-1').status, 'completed', '刷新后计划状态丢失');
-  await page.close();
-});
-
-suite.test('关闭浏览器后重新打开（模拟重启），记录仍然保留', async () => {
-  const beforeClose = await browser.openFile('index.html');
-  const snapshotBefore = await homeSnapshot(beforeClose);
-  await beforeClose.close();
   await browser.close();
-
-  port += 7;
-  browser = new Browser({ profileDir, port });
-  await browser.start();
-
-  const page = await browser.openFile('index.html');
-  const after = await page.eval(`(function(){
-    var cards = [].map.call(document.querySelectorAll('.module-card'), function(c){
-      return c.getAttribute('data-module-card') + ':' + c.querySelector('[data-role="card-status"]').getAttribute('data-status');
-    });
-    var plan = [].map.call(document.querySelectorAll('.plan-item'), function(p){
-      return p.getAttribute('data-plan-item') + ':' + p.querySelector('[data-role="plan-status"]').getAttribute('data-status');
-    });
-    return { cards: cards, plan: plan, stored: ${readStore} };
-  })()`);
-  assertEqual(after.cards.join('|'), 'section-1:completed|section-2:in_progress|section-3:not_started|section-4:in_progress', '重启后首页模块状态');
-  assertEqual(after.plan.join('|'), 'section-1:completed|section-2:in_progress|section-3:not_started|section-4:in_progress', '重启后首页计划状态');
-  assertEqual(after.stored.questions['m1-q1'].selfMark, 'correct', '重启后题目自评记录丢失');
-  assertEqual(
-    JSON.stringify(Object.keys(snapshotBefore.stored.questions).sort()),
-    JSON.stringify(Object.keys(after.stored.questions).sort()),
-    '重启前后题目记录数量不一致'
-  );
-  await page.close();
 });
 
-suite.test('模块状态与首页计划状态严格一致（单一数据源）', async () => {
-  const page = await browser.openFile('index.html');
-  const info = await page.eval(`(function(){
-    var pairs = [];
-    [].forEach.call(document.querySelectorAll('.plan-item'), function(p){
-      var id = p.getAttribute('data-plan-item');
-      var card = document.querySelector('[data-module-card="' + id + '"]');
-      pairs.push({
-        id: id,
-        plan: p.querySelector('[data-role="plan-status"]').getAttribute('data-status'),
-        card: card.querySelector('[data-role="card-status"]').getAttribute('data-status'),
-        stored: (${readStore}).moduleStatus[id] ? (${readStore}).moduleStatus[id].status : 'not_started'
-      });
-    });
-    return pairs;
-  })()`);
-  info.forEach((p) => {
-    assertEqual(p.plan, p.card, `${p.id} 计划与卡片状态不一致`);
-    assertEqual(p.plan, p.stored, `${p.id} 页面状态与存储状态不一致`);
-  });
-  await page.close();
-});
-
-suite.test('今日计划的跳转链接指向对应模块页', async () => {
-  const page = await browser.openFile('index.html');
-  const links = await page.eval(`[].map.call(document.querySelectorAll('.plan-link'), function(a){ return a.getAttribute('href'); })`);
-  assertEqual(links.join(','), 'section-1.html,section-2.html,section-3.html,section-4.html', '计划跳转链接');
-  await page.close();
-});
-
-const result = await suite.run();
-await browser.close();
-summarize([result]);
+summarize([await suite.run()]);

@@ -74,7 +74,7 @@
     }
 
     var maps = validMap();
-    var clean = { version: 1, moduleStatus: {}, questions: {}, lastVisit: null, updatedAt: null };
+    var clean = { version: 1, moduleStatus: {}, questions: {}, notes: [], lastVisit: null, updatedAt: null };
     var state = obj.data;
     var dropped = 0;
 
@@ -112,7 +112,21 @@
           });
         }
         if (rec.selfMark === 'correct' || rec.selfMark === 'wrong') out.selfMark = rec.selfMark;
+        if (rec.correct === true || rec.correct === false) out.correct = rec.correct;
         clean.questions[qid] = out;
+      });
+    }
+
+    if (Array.isArray(state.notes)) {
+      state.notes.forEach(function (n) {
+        if (!n || typeof n !== 'object') return;
+        if (typeof n.text !== 'string' || n.text.trim() === '') return;
+        clean.notes.push({
+          id: typeof n.id === 'string' ? n.id : 'note-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          moduleId: typeof n.moduleId === 'string' ? n.moduleId : '',
+          text: n.text,
+          createdAt: typeof n.createdAt === 'string' ? n.createdAt : null
+        });
       });
     }
 
@@ -129,6 +143,7 @@
       stats: {
         modules: Object.keys(clean.moduleStatus).length,
         questions: Object.keys(clean.questions).length,
+        notes: clean.notes.length,
         dropped: dropped
       },
       exportedAt: obj.exportedAt || null,
@@ -165,7 +180,8 @@
       URL.revokeObjectURL(url);
     }, 3000);
     var count = Object.keys(state.questions || {}).length;
-    status('已导出备份：' + name + '（含 ' + count + ' 条题目记录）');
+    var noteCount = (state.notes || []).length;
+    status('已导出备份：' + name + '（含 ' + count + ' 条题目记录、' + noteCount + ' 条笔记）');
     toast('备份已导出：' + name);
     return { name: name, json: json };
   }
@@ -175,7 +191,7 @@
   function applyParsed(parsed) {
     STORE.replaceState(parsed.data);
     render();
-    status('已从备份恢复：' + parsed.stats.questions + ' 条题目记录，' + parsed.stats.modules + ' 个模块状态');
+    status('已从备份恢复：' + parsed.stats.questions + ' 条题目记录，' + parsed.stats.modules + ' 个模块状态，' + parsed.stats.notes + ' 条笔记');
     toast('备份已恢复');
   }
 
@@ -273,7 +289,9 @@
       if (rec && rec.selfMark) chip.setAttribute('data-self', rec.selfMark);
       else chip.removeAttribute('data-self');
       var tail = '未作答';
-      if (rec && rec.selfMark === 'correct') tail = '答对';
+      if (rec && rec.correct === true) tail = '答对';
+      else if (rec && rec.correct === false) tail = '答错';
+      else if (rec && rec.selfMark === 'correct') tail = '答对';
       else if (rec && rec.selfMark === 'wrong') tail = '答错';
       else if (revealed) tail = '已看答案';
       chip.textContent = '第 ' + idx + ' 题 · ' + tail;

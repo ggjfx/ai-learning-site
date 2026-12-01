@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模块三：章节练习 · 启航学习空间</title>
+  <meta name="description" content="通俗讲解 AI 基础概念，配套选择、填空、匹配与流程排序练习。网页在本机浏览器运行，学习记录保存在当前电脑。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="practice" data-module="section-3">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true">启</span>启航学习空间</a>
+    <nav class="main-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="courses.html">课程分类</a></li>
+        <li><a href="section-1.html" class="is-active" aria-current="page">我的学习</a></li>
+        <li><a href="data-backup.html#records">学习记录</a></li>
+        <li><a href="data-backup.html#backup">数据备份</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="avatar" aria-label="访客头像">启</span>
+    </div>
+  </div>
+</header>
+  <main class="wrap">
+    <section class="practice-head">
+      <div>
+        <p class="eyebrow">第 3 章 · 模块三</p>
+        <h1>章节练习</h1>
+        <p class="practice-meta">核心流程理解 · 共 7 题</p>
+      </div>
+      <div class="pr-stats">
+        <div class="pr-stat"><strong data-role="pr-done">0 / 7</strong><span>答题进度</span></div>
+        <div class="pr-stat is-ok"><strong data-role="pr-correct">0</strong><span>正确</span></div>
+        <div class="pr-stat is-danger"><strong data-role="pr-wrong">0</strong><span>错误</span></div>
+      </div>
+      <div class="pr-progress" style="flex-basis:100%"><span class="pr-progress-fill" data-role="pr-fill"></span></div>
+      <a class="btn btn-ghost" href="section-3.html">返回章节</a>
+    </section>
+
+    <div class="quiz-shell">
+    <article class="q-card" data-qid="m3-q1" data-type="single" data-module="section-3" hidden>
+      <div class="q-head">
+        <span class="q-index">第 1 / 7 题</span>
+        <span class="q-type">单选题</span>
+        <span class="q-result" data-role="result">未作答</span>
+      </div>
+      <p class="q-stem">RAG 的主要作用是？</p>
+  <ul class="q-options">
+      <li><button type="button" class="q-option" data-key="0"><span class="opt-key">A</span><span class="opt-text">让模型运行得更快</span></button></li>
+      <li><button type="button" class="q-option" data-key="1"><span class="opt-key">B</span><span class="opt-text">先检索相关资料，再基于证据回答</span></button></li>
+      <li><button type="button" class="q-option" data-key="2"><span class="opt-key">C</span><span class="opt-text">完全替代语言模型</span></button></li>
+      <li><button type="button" class="q-option" data-key="3"><span class="opt-key">D</span><span class="opt-text">保存用户答题进度</span></button></li>
+  </ul>
+      <div class="q-answer" data-role="answer" hidden>
+        <p class="q-correct">正确答案：B</p>
+        <p class="q-analysis">解析：RAG 把检索到的资料作为回答依据，减少模型凭记忆编造内容。</p>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn" data-role="submit">提交答案</button>
+        <div class="q-selfmark" data-role="selfmark" hidden>
+          <span>自评：</span>
+          <button type="button" data-mark="correct">我答对了</button>
+          <button type="button" data-mark="wrong">我答错了</button>
+        </div>
+      </div>
+    </article>
+    <article class="q-card" data-qid="m3-q2" data-type="single" data-module="section-3" hidden>
+      <div class="q-head">
+        <span class="q-index">第 2 / 7 题</span>
+        <span class="q-type">单选题</span>
+        <span class="q-result" data-role="result">未作答</span>
+      </div>
+      <p class="q-stem">Agent Loop 里「观察到工具返回的结果」之后，通常下一步是？</p>
+  <ul class="q-options">
+      <li><button type="button" class="q-option" data-key="0"><span class="opt-key">A</span><span class="opt-text">直接结束流程</span></button></li>
+      <li><button type="button" class="q-option" data-key="1"><span class="opt-key">B</span><span class="opt-text">根据观察结果再决策，必要时继续调用工具</span></button></li>
+      <li><button type="button" class="q-option" data-key="2"><span class="opt-key">C</span><span class="opt-text">删除历史记录</span></button></li>
+      <li><button type="button" class="q-option" data-key="3"><span class="opt-key">D</span><span class="opt-text">重新安装模型</span></button></li>
+  </ul>
+      <div class="q-answer" data-role="answer" hidden>
+        <p class="q-correct">正确答案：B</p>
+        <p class="q-analysis">解析：Agent 会根据观察到的结果判断任务是否完成，没完成就继续规划和调用工具。</p>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn" data-role="submit">提交答案</button>
+        <div class="q-selfmark" data-role="selfmark" hidden>
+          <span>自评：</span>
+          <button type="button" data-mark="correct">我答对了</button>
+          <button type="button" data-mark="wrong">我答错了</button>
+        </div>
+      </div>
+    </article>
+    <article class="q-card" data-qid="m3-q3" data-type="judge" data-module="section-3" hidden>
+      <div class="q-head">
+        <span class="q-index">第 3 / 7 题</span>
+        <span class="q-type">判断题</span>
+        <span class="q-result" data-role="result">未作答</span>
+      </div>
+      <p class="q-stem">LLM 生成的内容可能不准确，需要人工核查。</p>
+  <ul class="q-options">
+      <li><button type="button" class="q-option" data-key="0"><span class="opt-key">对</span><span class="opt-text">正确</span></button></li>
+      <li><button type="button" class="q-option" data-key="1"><span class="opt-key">错</span><span class="opt-text">错误</span></button></li>
+  </ul>
+      <div class="q-answer" data-role="answer" hidden>
+        <p class="q-correct">正确 / 错误：正确</p>
+        <p class="q-analysis">解析：模型按语言规律生成内容，可能出现错误或过时信息，重要结论需核查。</p>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn" data-role="submit">提交答案</button>
+        <div class="q-selfmark" data-role="selfmark" hidden>
+          <span>自评：</span>
+          <button type="button" data-mark="correct">我答对了</button>
+          <button type="button" data-mark="wrong">我答错了</button>
+        </div>
+      </div>
+    </article>
+    <article class="q-card" data-qid="m3-q4" data-type="judge" data-module="section-3" hidden>
+      <div class="q-head">
+        <span class="q-index">第 4 / 7 题</span>
+        <span class="q-type">判断题</span>
+        <span class="q-result" data-role="result">未作答</span>
+      </div>
+      <p class="q-stem">向量检索只能按字面关键词精确匹配。</p>
+  <ul class="q-options">
+      <li><button type="button" class="q-option" data-key="0"><span class="opt-key">对</span><span class="opt-text">正确</span></button></li>
+      <li><button type="button" class="q-option" data-key="1"><span class="opt-key">错</span><span class="opt-text">错误</span></button></li>
+  </ul>
+      <div class="q-answer" data-role="answer" hidden>
+        <p class="q-correct">正确 / 错误：错误</p>
+        <p class="q-analysis">解析：向量检索按语义相似度找内容，意思相近但用词不同的内容也可能被匹配到。</p>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn" data-role="submit">提交答案</button>
+        <div class="q-selfmark" data-role="selfmark" hidden>
+          <span>自评：</span>
+          <button type="button" data-mark="correct">我答对了</button>
+          <button type="button" data-mark="wrong">我答错了</button>
+        </div>
+      </div>
+    </article>
+    <article class="q-card" data-qid="m3-q5" data-type="blank" data-module="section-3" hidden>
+      <div class="q-head">
+        <span class="q-index">第 5 / 7 题</span>
+        <span class="q-type">填空题</span>
+        <span class="q-result" data-role="result">主观题 · 提交后自评</span>
+      </div>
+      <p class="q-stem q-stem-blank">RAG 流程：检索资料 → 取出相关片段 → 放入<input class="q-input" type="text" data-idx="0" aria-label="第 1 空" placeholder="填空 1" autocomplete="off"> → 基于证据回答。</p>
+      <div class="q-answer" data-role="answer" hidden>
+        <p class="q-correct">参考答案：上下文（模型输入 / 提示词）</p>
+        <p class="q-analysis">解析：检索到的片段会和问题一起交给模型，作为回答的依据。</p>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn" data-role="submit">提交答案</button>
+        <div class="q-selfmark" data-role="selfmark" hidden>
+          <span>自评：</span>
+          <button type="button" data-mark="correct">我答对了</button>
+          <button type="button" data-mark="wrong">我答错了</button>
+        </div>
+      </div>
+    </article>
+    <article class="q-card" data-qid="m3-q6" data-type="sort" data-module="section-3" hidden>
+      <div class="q-head">
+        <span class="q-index">第 6 / 7 题</span>
+        <span class="q-type">流程排序题</span>
+        <span class="q-result" data-role="result">未作答</span>
+      </div>
+      <p class="q-stem">把 Agent Loop 的步骤按正确顺序排列。</p>
+  <div class="q-sort" data-role="sort">
+      <button type="button" class="q-sort-item" data-key="2">观察结果</button>
+      <button type="button" class="q-sort-item" data-key="0">思考决策</button>
+      <button type="button" class="q-sort-item" data-key="4">给出最终回答</button>
+      <button type="button" class="q-sort-item" data-key="1">调用工具</button>
+      <button type="button" class="q-sort-item" data-key="3">再决策</button>
+  </div>
+  <p class="small muted">按顺序依次点击上面的步骤，第 1 次点击是第 ① 步，点错了可以再点一次取消。</p>
+      <div class="q-answer" data-role="answer" hidden>
+        <p class="q-correct">正确顺序：① 思考决策 → ② 调用工具 → ③ 观察结果 → ④ 再决策 → ⑤ 给出最终回答</p>
+        <p class="q-analysis">解析：先想下一步做什么，再调用工具，看到结果后判断是否继续，任务完成后给出最终回答。</p>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn" data-role="submit">提交答案</button>
+        <div class="q-selfmark" data-role="selfmark" hidden>
+          <span>自评：</span>
+          <button type="button" data-mark="correct">我答对了</button>
+          <button type="button" data-mark="wrong">我答错了</button>
+        </div>
+      </div>
+    </article>
+    <article class="q-card" data-qid="m3-q7" data-type="match" data-module="section-3" hidden>
+      <div class="q-head">
+        <span class="q-index">第 7 / 7 题</span>
+        <span class="q-type">匹配题</span>
+        <span class="q-result" data-role="result">未作答</span>
+      </div>
+      <p class="q-stem">判断下列环节属于哪一部分。</p>
+  <table class="q-match">
+    <thead><tr><th>左侧</th><th>右侧（请选择对应项）</th></tr></thead>
+    <tbody>
+    <tr><td>根据用户问题规划下一步动作</td><td><select class="q-match-select" data-idx="0" aria-label="为「根据用户问题规划下一步动作」选择对应项"><option value="">请选择</option><option value="0">Agent 规划</option><option value="1">RAG 检索</option><option value="2">LLM</option><option value="3">工具调用</option></select></td></tr>
+    <tr><td>从资料库里找相关段落</td><td><select class="q-match-select" data-idx="1" aria-label="为「从资料库里找相关段落」选择对应项"><option value="">请选择</option><option value="0">Agent 规划</option><option value="1">RAG 检索</option><option value="2">LLM</option><option value="3">工具调用</option></select></td></tr>
+    <tr><td>把检索到的文字组织成回答</td><td><select class="q-match-select" data-idx="2" aria-label="为「把检索到的文字组织成回答」选择对应项"><option value="">请选择</option><option value="0">Agent 规划</option><option value="1">RAG 检索</option><option value="2">LLM</option><option value="3">工具调用</option></select></td></tr>
+    <tr><td>调用天气、计算器等外部能力</td><td><select class="q-match-select" data-idx="3" aria-label="为「调用天气、计算器等外部能力」选择对应项"><option value="">请选择</option><option value="0">Agent 规划</option><option value="1">RAG 检索</option><option value="2">LLM</option><option value="3">工具调用</option></select></td></tr>
+    </tbody>
+  </table>
+      <div class="q-answer" data-role="answer" hidden>
+        <p class="q-correct">正确对应：根据用户问题规划下一步动作 → Agent 规划；从资料库里找相关段落 → RAG 检索；把检索到的文字组织成回答 → LLM；调用天气、计算器等外部能力 → 工具调用</p>
+        <p class="q-analysis">解析：规划和再决策属于 Agent；找资料属于 RAG 检索；组织语言属于 LLM；外部能力属于工具调用。</p>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn" data-role="submit">提交答案</button>
+        <div class="q-selfmark" data-role="selfmark" hidden>
+          <span>自评：</span>
+          <button type="button" data-mark="correct">我答对了</button>
+          <button type="button" data-mark="wrong">我答错了</button>
+        </div>
+      </div>
+    </article>
+    </div>
+
+    <nav class="quiz-nav" aria-label="题目导航">
+      <div class="nav-group"><button type="button" class="btn btn-ghost" data-role="prev" disabled>上一题</button></div>
+      <div class="nav-group"><span class="small muted" data-role="pos">第 1 / 7 题</span></div>
+      <div class="nav-group"><button type="button" class="btn" data-role="next">下一题</button></div>
+    </nav>
+  </main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>本网页在本机浏览器离线运行，不登录、不联网、不上传任何数据。课程内容存在网页文件中，学习记录与笔记保存在当前电脑的浏览器里，可随时在「数据备份」页面导出备份。</p>
+  </div>
+</footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

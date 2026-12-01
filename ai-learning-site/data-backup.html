@@ -3,31 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>本地记录与备份 · AI 启航</title>
+  <title>学习记录与数据备份 · 启航学习空间</title>
   <meta name="description" content="通俗讲解 AI 基础概念，配套选择、填空、匹配与流程排序练习。网页在本机浏览器运行，学习记录保存在当前电脑。">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="backup">
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">AI 启航<span class="brand-dot"> · </span>零基础 AI 学习平台</a>
+    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true">启</span>启航学习空间</a>
     <nav class="main-nav" aria-label="主导航">
       <ul>
         <li><a href="index.html">首页</a></li>
-        <li><a href="section-1.html">生活 AI 认知</a></li>
-        <li><a href="section-2.html">提示词写作</a></li>
-        <li><a href="section-3.html">核心流程理解</a></li>
-        <li><a href="section-4.html">技术栈与项目方向</a></li>
-        <li><a href="data-backup.html" class="is-active" aria-current="page">本地记录与备份</a></li>
+        <li><a href="courses.html">课程分类</a></li>
+        <li><a href="section-1.html">我的学习</a></li>
+        <li><a href="data-backup.html#records" class="is-active" aria-current="page">学习记录</a></li>
+        <li><a href="data-backup.html#backup">数据备份</a></li>
       </ul>
     </nav>
+    <div class="nav-tools">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="avatar" aria-label="访客头像">启</span>
+    </div>
   </div>
 </header>
   <main class="wrap">
-    <section class="module-hero">
-      <p class="eyebrow">本地记录与备份</p>
-      <h1>学习记录与本地备份</h1>
-      <p>这里能看到四个模块的完成状态、每道题的作答情况，也可以把记录导出成备份文件，或从备份文件恢复。</p>
+    <section class="records-head" id="records">
+      <p class="eyebrow">学习记录 · 本机统计</p>
+      <h1>学习记录</h1>
+      <div class="stats-grid">
+        <div class="ring-wrap"><div class="ring" data-role="ring"><svg viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="总学习进度环形图">
+  <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+  <circle class="ring-bg" cx="85" cy="85" r="70"/>
+  <circle class="ring-fill" cx="85" cy="85" r="70" transform="rotate(-90 85 85)" stroke-dasharray="439.8" stroke-dashoffset="439.8"/>
+  <text class="ring-num" x="85" y="92" text-anchor="middle"><tspan data-role="ring-num">0</tspan><tspan font-size="15">%</tspan></text>
+  <text class="ring-label" x="85" y="112" text-anchor="middle">总学习进度</text>
+</svg></div></div>
+        <div class="stat-cards">
+          <div class="stat-card"><strong data-role="stat-days2">0</strong><span>学习天数</span></div>
+          <div class="stat-card"><strong data-role="stat-total2">0</strong><span>累计完成题数</span></div>
+          <div class="stat-card"><strong data-role="stat-stars">0 / 12</strong><span>已获星级</span></div>
+          <div class="stat-card"><strong data-role="stat-courses">0 / 4</strong><span>已完成课程</span></div>
+        </div>
+      </div>
     </section>
 
     <section class="notice" id="storage-notice" hidden>
@@ -35,9 +52,27 @@
     </section>
 
     <section class="card" data-reveal>
+      <p class="section-kicker">Growth · 学习曲线</p>
+      <h2>学习曲线</h2>
+      <p class="small muted">按「首次显示答案的时间」按天累计，看看自己这几天一共学了多少。</p>
+      <div class="chart" data-role="chart">
+        <p class="chart-empty" data-role="chart-empty">还没有学习记录：完成第一道题后，这里会画出你的学习曲线。</p>
+        <div class="chart-canvas" data-role="chart-canvas" hidden></div>
+        <p class="chart-caption" data-role="chart-caption" hidden></p>
+      </div>
+      <ul class="chart-stats">
+        <li>学习天数 <strong data-role="stat-days">0</strong> 天</li>
+        <li>累计完成 <strong data-role="stat-total">0</strong> 题</li>
+        <li>日均 <strong data-role="stat-average">0</strong> 题</li>
+      </ul>
+      <p class="small muted chart-tip">曲线只统计本机浏览器里的记录；导出备份再恢复后，曲线会一起回来。</p>
+    </section>
+
+    <section class="card" data-reveal>
+      <p class="section-kicker">Progress · 模块进度</p>
       <h2>模块进度</h2>
       <table class="status-table">
-        <thead><tr><th>模块</th><th>状态</th><th>已显示答案 / 总题数</th><th>最近访问</th></tr></thead>
+        <thead><tr><th>课程名称</th><th>完成状态</th><th>已显示答案 / 总题数</th><th>最近学习时间</th></tr></thead>
         <tbody>
         <tr data-module-row="section-1">
           <td>模块一：生活 AI 认知</td>
@@ -69,6 +104,7 @@
     </section>
 
     <section class="card" data-reveal>
+      <p class="section-kicker">Answers · 答题记录</p>
       <h2>答题记录</h2>
       <div class="qlog-group">
         <h3>模块一：生活 AI 认知</h3>
@@ -117,31 +153,33 @@
       </div>
     </section>
 
-    <section class="card" data-reveal>
+    <section class="card" id="backup" data-reveal>
+      <p class="section-kicker">Backup · 数据备份</p>
       <h2>备份与恢复</h2>
       <div class="backup-actions">
-        <button type="button" class="btn" data-role="export">导出备份文件</button>
-        <label class="btn btn-ghost" for="restore-file" style="margin:0">从备份文件恢复</label>
+        <button type="button" class="btn" data-role="export">导出备份</button>
+        <label class="btn btn-ghost" for="restore-file" style="margin:0">导入恢复数据</label>
         <input class="file-input" id="restore-file" type="file" accept="application/json,.json" data-role="restore-input" style="display:none">
       </div>
       <p class="small muted" style="margin-top:12px" data-role="backup-status">尚未导出或恢复。</p>
       <ul class="small" style="margin-top:14px">
-        <li>备份文件是一个 .json 文本文件，保存当前电脑上的学习记录；</li>
+        <li>备份文件是一个 .json 文本文件，保存当前电脑上的学习记录与笔记；</li>
         <li>恢复会覆盖当前记录，操作前会再确认一次；</li>
-        <li>备份只保存在当前电脑，不上传云端；备份不含网页程序本身，只含学习记录。</li>
+        <li>备份只保存在当前电脑，不上传云端；备份不含网页程序本身，只含学习数据。</li>
       </ul>
     </section>
   </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>本网页在本机浏览器离线运行，不登录、不联网、不上传任何数据。课程内容存在网页文件中，学习记录保存在当前电脑的浏览器里，可随时导出备份。</p>
+    <p>本网页在本机浏览器离线运行，不登录、不联网、不上传任何数据。课程内容存在网页文件中，学习记录与笔记保存在当前电脑的浏览器里，可随时在「数据备份」页面导出备份。</p>
   </div>
 </footer>
   <div class="toast" id="toast" role="status" hidden></div>
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/level.js"></script>
   <script src="js/backup.js"></script>
-  <script src="js/sylva.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

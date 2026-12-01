@@ -3,191 +3,211 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 启航 · 零基础 AI 学习平台</title>
+  <title>启航学习空间 · 首页</title>
   <meta name="description" content="通俗讲解 AI 基础概念，配套选择、填空、匹配与流程排序练习。网页在本机浏览器运行，学习记录保存在当前电脑。">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="index">
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">AI 启航<span class="brand-dot"> · </span>零基础 AI 学习平台</a>
+    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true">启</span>启航学习空间</a>
     <nav class="main-nav" aria-label="主导航">
       <ul>
         <li><a href="index.html" class="is-active" aria-current="page">首页</a></li>
-        <li><a href="section-1.html">生活 AI 认知</a></li>
-        <li><a href="section-2.html">提示词写作</a></li>
-        <li><a href="section-3.html">核心流程理解</a></li>
-        <li><a href="section-4.html">技术栈与项目方向</a></li>
-        <li><a href="data-backup.html">本地记录与备份</a></li>
+        <li><a href="courses.html">课程分类</a></li>
+        <li><a href="section-1.html">我的学习</a></li>
+        <li><a href="data-backup.html#records">学习记录</a></li>
+        <li><a href="data-backup.html#backup">数据备份</a></li>
       </ul>
     </nav>
+    <div class="nav-tools">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="avatar" aria-label="访客头像">启</span>
+    </div>
   </div>
 </header>
   <main class="wrap">
     <section class="hero" data-role="hero">
-      <canvas class="hero-canvas" data-role="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-inner">
-        <p class="eyebrow">零基础 AI 学习平台 · 第一版</p>
-        <h1>AI 启航</h1>
-        <p class="hero-sub">通俗讲解 AI 基础概念，配套选择、填空、匹配与流程排序练习。网页在本机浏览器运行，学习记录保存在当前电脑。</p>
-        <div class="hero-tags">
-          <span class="badge soft">本机浏览器运行</span>
-          <span class="badge soft">不登录</span>
-          <span class="badge soft">不联网</span>
-          <span class="badge soft">不上传数据</span>
-        </div>
-        <div class="level-overview" data-role="level-overview">
-          <div class="level-overview-head">
-            <span class="level-overview-title">闯关进度</span>
-            <span class="level-overview-num"><strong data-role="overview-count">0 / 4 关</strong> · <span data-role="overview-stars">0 / 12 星</span></span>
+        <div>
+          <p class="eyebrow">零基础 AI 学习 · 本机离线运行</p>
+          <h1>启航学习空间</h1>
+          <p class="hero-sub">通俗讲解 AI 基础概念，配套选择、填空、匹配与流程排序练习。网页在本机浏览器运行，学习记录保存在当前电脑。</p>
+          <div class="hero-cta">
+            <a class="btn btn-white" href="section-1.html" data-role="hero-start">开始学习</a>
+            <a class="btn btn-white" href="courses.html">查看课程</a>
           </div>
-          <div class="level-bar"><span class="level-bar-fill" data-role="overview-bar"></span></div>
-          <p class="small">每关 6、6、7、6 题：全部题显示过答案（或手动标记完成）即通关；通关后按自评正确率给星，≥90% 三星、≥70% 两星、其余一星。</p>
+        </div>
+        <div class="hero-art"><svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="学习插画">
+  <ellipse cx="230" cy="362" rx="180" ry="20" fill="rgba(10,16,40,.22)"/>
+  <!-- 文档卡片 -->
+  <g transform="translate(88 60)">
+    <rect x="0" y="0" width="150" height="196" rx="16" fill="#ffffff" opacity=".95"/>
+    <rect x="0" y="0" width="150" height="196" rx="16" fill="rgba(91,108,255,.16)"/>
+    <rect x="20" y="26" width="70" height="12" rx="6" fill="#aeb8f5"/>
+    <rect x="20" y="52" width="110" height="8" rx="4" fill="#d7dcf8"/>
+    <rect x="20" y="70" width="96" height="8" rx="4" fill="#d7dcf8"/>
+    <rect x="20" y="88" width="104" height="8" rx="4" fill="#d7dcf8"/>
+    <rect x="20" y="116" width="60" height="26" rx="13" fill="#8b5cf6" opacity=".85"/>
+    <rect x="92" y="116" width="38" height="26" rx="13" fill="#ffffff" opacity=".9"/>
+    <circle cx="104" cy="156" r="16" fill="#ffe08a" opacity=".9"/>
+    <rect x="26" y="180" width="98" height="6" rx="3" fill="#e6e9f2"/>
+  </g>
+  <!-- 翻开书本 -->
+  <g transform="translate(238 128)">
+    <path d="M4 40 C 30 18 76 14 108 26 L 108 150 C 76 138 30 142 4 164 Z" fill="#ffffff"/>
+    <path d="M104 26 C 136 14 182 18 208 40 L 208 164 C 182 142 136 138 104 150 Z" fill="#f4f6ff"/>
+    <path d="M104 26 C 136 14 182 18 208 40 L 208 164 C 182 142 136 138 104 150 Z" fill="rgba(139,92,246,.14)"/>
+    <path d="M4 40 C 30 18 76 14 108 26 L 108 150 C 76 138 30 142 4 164 Z" fill="rgba(91,108,255,.12)"/>
+    <rect x="96" y="44" width="20" height="8" rx="4" fill="#aeb8f5"/>
+    <rect x="24" y="66" width="66" height="7" rx="3.5" fill="#d7dcf8"/>
+    <rect x="24" y="84" width="58" height="7" rx="3.5" fill="#d7dcf8"/>
+    <rect x="128" y="66" width="60" height="7" rx="3.5" fill="#d7dcf8"/>
+    <rect x="128" y="84" width="52" height="7" rx="3.5" fill="#d7dcf8"/>
+    <circle cx="106" cy="112" r="15" fill="#ffe08a" opacity=".85"/>
+  </g>
+  <!-- 环形图表 -->
+  <g transform="translate(56 238)">
+    <circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="14"/>
+    <path d="M 52 8 A 44 44 0 0 1 96 52" fill="none" stroke="#ffe08a" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 96 52 A 44 44 0 0 1 30 86" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="52" cy="52" r="26" fill="#ffffff" opacity=".96"/>
+    <rect x="40" y="44" width="24" height="7" rx="3.5" fill="#8b5cf6" opacity=".8"/>
+    <rect x="40" y="56" width="16" height="7" rx="3.5" fill="#c7cdf8"/>
+  </g>
+  <!-- 立体方块 -->
+  <g transform="translate(300 214)">
+    <path d="M0 26 L 26 12 L 52 26 L 26 40 Z" fill="#ffffff"/>
+    <path d="M0 26 L 0 58 L 26 72 L 26 40 Z" fill="#d9defc"/>
+    <path d="M52 26 L 52 58 L 26 72 L 26 40 Z" fill="#b9c2f8"/>
+    <path d="M64 40 L 84 30 L 104 40 L 84 50 Z" fill="rgba(255,255,255,.85)"/>
+    <path d="M64 40 L 64 62 L 84 72 L 84 50 Z" fill="#c7cdf8"/>
+    <path d="M104 40 L 104 62 L 84 72 L 84 50 Z" fill="#aab5f5"/>
+  </g>
+  <circle cx="56" cy="96" r="8" fill="#ffe08a" opacity=".8"/>
+  <circle cx="392" cy="108" r="6" fill="#ffffff" opacity=".7"/>
+  <path d="M392 84 l4 8 8 4 -8 4 -4 8 -4 -8 -8 -4 8 -4 Z" fill="#ffffff" opacity=".75"/>
+  <circle cx="362" cy="320" r="7" fill="#ffe08a" opacity=".7"/>
+</svg></div>
+      </div>
+    </section>
+
+    <section data-reveal>
+      <p class="section-kicker">Features · 学习功能</p>
+      <h2>学习功能</h2>
+      <div class="feature-grid">
+      <a class="feature-card" href="section-1.html" data-feature="course">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H9l1.5 2.5L12 4h3.5C16.3 4 17 4.7 17 5.5v13c0 .8-.7 1.5-1.5 1.5H5.5C4.7 20 4 19.3 4 18.5v-13Z" fill="#5b6cff"/><path d="M12 4v16" stroke="#fff" stroke-width="1.6"/><path d="M4 20c0-.8.7-1.5 1.5-1.5H12V20" fill="#8b5cf6"/></svg></span>
+        <h3>课程学习</h3>
+        <p class="feature-desc">四章课程文章，从零认识 AI</p>
+        <span class="feature-status"><span data-role="feature-status">—</span><span class="feature-go">进入 →</span></span>
+      </a>
+      <a class="feature-card" href="practice-section-1.html" data-feature="practice">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="15" height="14" rx="3" fill="#8b5cf6"/><rect x="3" y="5" width="15" height="14" rx="3" fill="rgba(255,255,255,.25)"/><path d="M6 9.5h9M6 12.5h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M17.5 6.5 21 3l1.5 1.5L19 8l-1.5-1.5Z" fill="#5b6cff"/></svg></span>
+        <h3>章节练习</h3>
+        <p class="feature-desc">每章配套练习题，答完即时判分</p>
+        <span class="feature-status"><span data-role="feature-status">—</span><span class="feature-go">进入 →</span></span>
+      </a>
+      <a class="feature-card" href="notes.html" data-feature="notes">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 3h11l4 4v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20V4.5A1.5 1.5 0 0 1 5.5 3h.5Z" fill="#5b6cff" opacity=".25"/><path d="M5.5 3.5h10.7L20 7.3v12.2a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z" fill="#fff" stroke="#5b6cff" stroke-width="1.4"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="#5b6cff" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <h3>阅读笔记</h3>
+        <p class="feature-desc">边学边记，笔记保存在本机</p>
+        <span class="feature-status"><span data-role="feature-status">—</span><span class="feature-go">进入 →</span></span>
+      </a>
+      <a class="feature-card" href="data-backup.html#records" data-feature="records">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.5" stroke="#8b5cf6" stroke-width="3" opacity=".3"/><path d="M12 3.5a8.5 8.5 0 0 1 7.4 12.2L12 12V3.5Z" fill="#5b6cff"/><circle cx="12" cy="12" r="2.6" fill="#fff" stroke="#8b5cf6" stroke-width="1.2"/></svg></span>
+        <h3>学习记录</h3>
+        <p class="feature-desc">学习曲线、进度与统计</p>
+        <span class="feature-status"><span data-role="feature-status">—</span><span class="feature-go">进入 →</span></span>
+      </a>
+      </div>
+    </section>
+
+    <section class="card roadmap-card" data-reveal>
+      <p class="section-kicker">Roadmap · 学习路线</p>
+      <h2>学习路线</h2>
+      <p class="small muted">按顺序学：先能认出身边的 AI，再学会把需求说清楚，然后理解模型、检索、智能体怎么配合，最后认识技术栈和项目方向。</p>
+      <div class="roadmap-track">
+        <div class="roadmap-stage" data-role="stage" data-module="section-1">
+          <a href="section-1.html">
+            <span class="stage-dot">1</span>
+            <span class="stage-name">生活 AI 认知</span>
+            <span class="stage-percent" data-role="stage-percent">0%</span>
+          </a>
+          <span class="stage-line" aria-hidden="true"></span>
+        </div>
+        <div class="roadmap-stage" data-role="stage" data-module="section-2">
+          <a href="section-2.html">
+            <span class="stage-dot">2</span>
+            <span class="stage-name">提示词写作</span>
+            <span class="stage-percent" data-role="stage-percent">0%</span>
+          </a>
+          <span class="stage-line" aria-hidden="true"></span>
+        </div>
+        <div class="roadmap-stage" data-role="stage" data-module="section-3">
+          <a href="section-3.html">
+            <span class="stage-dot">3</span>
+            <span class="stage-name">核心流程理解</span>
+            <span class="stage-percent" data-role="stage-percent">0%</span>
+          </a>
+          <span class="stage-line" aria-hidden="true"></span>
+        </div>
+        <div class="roadmap-stage" data-role="stage" data-module="section-4">
+          <a href="section-4.html">
+            <span class="stage-dot">4</span>
+            <span class="stage-name">技术栈与项目方向</span>
+            <span class="stage-percent" data-role="stage-percent">0%</span>
+          </a>
+          <span class="stage-line" aria-hidden="true"></span>
         </div>
       </div>
-    </section>
-
-    <section data-reveal>
-      <p class="section-kicker">Level Map · 闯关地图</p>
-      <h2>闯关地图：四个关卡</h2>
-      <p class="small muted">按顺序闯关最省力：通关一关点亮星星，再进下一关。页面不锁死，任何时候都能回看任意一关。</p>
-      <div class="grid grid-4">
-      <a class="module-card" href="section-1.html" data-module-card="section-1">
-        <span class="card-no">第 1 关 · 模块一</span>
-        <h3>认识生活中的 AI，建立正确认知</h3>
-        <p class="card-goal">识别与判断：帮你看清哪些场景真的用到了 AI、哪些只是普通软件功能，并理解 AI 的能力边界。</p>
-        <p class="card-stars"><span class="level-stars" data-role="card-stars" aria-label="关卡星级">☆☆☆</span><span class="card-stars-note" data-role="card-stars-note">未通关</span></p>
-        <p class="card-foot">
-          <span class="badge" data-status="not_started" data-role="card-status">未开始</span>
-          <span data-role="card-progress">0 / 6 题</span>
-        </p>
-        <span class="card-lock" data-role="card-lock" hidden>先通关上一关，再闯这一关</span>
-        <span class="card-cta" data-role="card-cta">开始闯关 →</span>
-      </a>
-      <a class="module-card" href="section-2.html" data-module-card="section-2">
-        <span class="card-no">第 2 关 · 模块二</span>
-        <h3>AI 基础话术与简单提示词</h3>
-        <p class="card-goal">表达与改写：训练你把模糊的想法，变成清楚、可执行的指令，让 AI 少猜、一次就给到能用的结果。</p>
-        <p class="card-stars"><span class="level-stars" data-role="card-stars" aria-label="关卡星级">☆☆☆</span><span class="card-stars-note" data-role="card-stars-note">未通关</span></p>
-        <p class="card-foot">
-          <span class="badge" data-status="not_started" data-role="card-status">未开始</span>
-          <span data-role="card-progress">0 / 6 题</span>
-        </p>
-        <span class="card-lock" data-role="card-lock" hidden>先通关上一关，再闯这一关</span>
-        <span class="card-cta" data-role="card-cta">开始闯关 →</span>
-      </a>
-      <a class="module-card" href="section-3.html" data-module-card="section-3">
-        <span class="card-no">第 3 关 · 模块三</span>
-        <h3>理解 LLM、RAG、Agent 基础流程与工作流</h3>
-        <p class="card-goal">流程理解与关系梳理：看懂大模型、知识库问答、智能体各自负责什么，以及它们是怎么衔接起来的。</p>
-        <p class="card-stars"><span class="level-stars" data-role="card-stars" aria-label="关卡星级">☆☆☆</span><span class="card-stars-note" data-role="card-stars-note">未通关</span></p>
-        <p class="card-foot">
-          <span class="badge" data-status="not_started" data-role="card-status">未开始</span>
-          <span data-role="card-progress">0 / 7 题</span>
-        </p>
-        <span class="card-lock" data-role="card-lock" hidden>先通关上一关，再闯这一关</span>
-        <span class="card-cta" data-role="card-cta">开始闯关 →</span>
-      </a>
-      <a class="module-card" href="section-4.html" data-module-card="section-4">
-        <span class="card-no">第 4 关 · 模块四</span>
-        <h3>AI 技术栈与实战项目方向</h3>
-        <p class="card-goal">选型认知：了解一个 AI 小项目通常由哪些组件组成，以及有哪些可以上手实践的方向。</p>
-        <p class="card-stars"><span class="level-stars" data-role="card-stars" aria-label="关卡星级">☆☆☆</span><span class="card-stars-note" data-role="card-stars-note">未通关</span></p>
-        <p class="card-foot">
-          <span class="badge" data-status="not_started" data-role="card-status">未开始</span>
-          <span data-role="card-progress">0 / 6 题</span>
-        </p>
-        <span class="card-lock" data-role="card-lock" hidden>先通关上一关，再闯这一关</span>
-        <span class="card-cta" data-role="card-cta">开始闯关 →</span>
-      </a>
-      </div>
-    </section>
-
-    <section data-reveal>
-      <p class="section-kicker">Learning Path · 学习路线</p>
-      <h2>学习路线</h2>
-      <div class="roadmap"><span class="roadmap-step">认知</span><span class="roadmap-arrow" aria-hidden="true">→</span><span class="roadmap-step">提示词</span><span class="roadmap-arrow" aria-hidden="true">→</span><span class="roadmap-step">核心流程</span><span class="roadmap-arrow" aria-hidden="true">→</span><span class="roadmap-step">技术栈与项目</span></div>
-      <p class="small muted" style="margin-top:10px">按顺序学：先能认出身边的 AI，再学会把需求说清楚，然后理解模型、检索、智能体怎么配合，最后认识技术栈和项目方向。</p>
     </section>
 
     <section class="card" data-reveal>
-      <p class="section-kicker">Today · 今日计划</p>
-      <h2>今日计划</h2>
+      <p class="section-kicker">Plan · 今日计划</p>
+      <h2>今日学习计划</h2>
       <p class="small muted">计划与四个模块的进度自动关联：模块内的练习题全部显示过答案（或手动标记完成）后，这里的状态会同步变为「已完成」。</p>
       <ul class="plan-list">
         <li class="plan-item" data-plan-item="section-1">
           <span class="plan-title">认识生活中的 AI</span>
-          <span class="plan-module">模块一：生活 AI 认知｜场景辨识、能力边界、规范提示练习</span>
-          <span class="plan-progress" data-role="plan-progress">0 / 6 题</span>
+          <span class="plan-module">模块一：生活 AI 认知｜场景辨识、能力边界、规范提示练习 · <span data-role="plan-progress">0 / 6 题</span></span>
           <span class="badge" data-status="not_started" data-role="plan-status">未开始</span>
           <a class="plan-link" href="section-1.html">去学习</a>
         </li>
         <li class="plan-item" data-plan-item="section-2">
           <span class="plan-title">练习提示词写法</span>
-          <span class="plan-module">模块二：提示词写作｜要素拆解、好坏对比、模板与改写练习</span>
-          <span class="plan-progress" data-role="plan-progress">0 / 6 题</span>
+          <span class="plan-module">模块二：提示词写作｜要素拆解、好坏对比、模板与改写练习 · <span data-role="plan-progress">0 / 6 题</span></span>
           <span class="badge" data-status="not_started" data-role="plan-status">未开始</span>
           <a class="plan-link" href="section-2.html">去学习</a>
         </li>
         <li class="plan-item" data-plan-item="section-3">
           <span class="plan-title">理解 LLM / RAG / Agent 流程</span>
-          <span class="plan-module">模块三：核心流程理解｜概念分栏、流程图、检索对比、环节判断</span>
-          <span class="plan-progress" data-role="plan-progress">0 / 7 题</span>
+          <span class="plan-module">模块三：核心流程理解｜概念分栏、流程图、检索对比、环节判断 · <span data-role="plan-progress">0 / 7 题</span></span>
           <span class="badge" data-status="not_started" data-role="plan-status">未开始</span>
           <a class="plan-link" href="section-3.html">去学习</a>
         </li>
         <li class="plan-item" data-plan-item="section-4">
           <span class="plan-title">了解技术栈与项目方向</span>
-          <span class="plan-module">模块四：技术栈与项目方向｜组件卡片、项目—组件对应、项目类型判断</span>
-          <span class="plan-progress" data-role="plan-progress">0 / 6 题</span>
+          <span class="plan-module">模块四：技术栈与项目方向｜组件卡片、项目—组件对应、项目类型判断 · <span data-role="plan-progress">0 / 6 题</span></span>
           <span class="badge" data-status="not_started" data-role="plan-status">未开始</span>
           <a class="plan-link" href="section-4.html">去学习</a>
         </li>
       </ul>
-      <p class="note-inline" style="margin-top:14px">计划记录和答题进度一起保存在当前电脑本地：刷新、关闭浏览器、重启电脑都不会丢失。</p>
     </section>
 
-    <section class="card" data-reveal>
-      <p class="section-kicker">Growth · 学习曲线</p>
-      <h2>学习曲线</h2>
-      <p class="small muted">按「首次显示答案的时间」按天累计，看看自己这几天一共学了多少。</p>
-      <div class="chart" data-role="chart">
-        <p class="chart-empty" data-role="chart-empty">还没有学习记录：完成第一道题后，这里会画出你的学习曲线。</p>
-        <div class="chart-canvas" data-role="chart-canvas" hidden></div>
-        <p class="chart-caption" data-role="chart-caption" hidden></p>
-      </div>
-      <ul class="chart-stats">
-        <li>学习天数 <strong data-role="stat-days">0</strong> 天</li>
-        <li>累计完成 <strong data-role="stat-total">0</strong> 题</li>
-        <li>日均 <strong data-role="stat-average">0</strong> 题</li>
-      </ul>
-      <p class="small muted chart-tip">曲线只统计本机浏览器里的记录；导出备份再恢复后，曲线会一起回来。</p>
-    </section>
-
-    <section class="card" data-reveal>
-      <p class="section-kicker">Local & Private · 本地数据</p>
-      <h2>本地数据说明</h2>
-      <ul>
-        <li>课程内容（文章、题目、选项、解析）保存在本文件夹的网页文件里；</li>
-        <li>答题记录和模块进度保存在当前电脑的浏览器本地存储中；</li>
-        <li>支持在「本地记录与备份」页面导出备份文件、从备份文件恢复记录；</li>
-        <li>备份只保存在本机，不上传云端；换浏览器或清理浏览器数据会丢失记录，请定期导出备份。</li>
-      </ul>
-      <p><a class="btn btn-ghost" href="data-backup.html">前往本地记录与备份</a></p>
+    <section data-reveal>
+      <p class="note-inline">本地学习数据说明：课程内容保存在本文件夹的网页文件里；答题记录与笔记保存在当前电脑的浏览器本地存储中，可随时导出备份、从备份文件恢复。换浏览器或清理浏览器数据会丢失记录，请定期到「数据备份」页面导出。</p>
     </section>
   </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>本网页在本机浏览器离线运行，不登录、不联网、不上传任何数据。课程内容存在网页文件中，学习记录保存在当前电脑的浏览器里，可随时导出备份。</p>
+    <p>本网页在本机浏览器离线运行，不登录、不联网、不上传任何数据。课程内容存在网页文件中，学习记录与笔记保存在当前电脑的浏览器里，可随时在「数据备份」页面导出备份。</p>
   </div>
 </footer>
   <div class="toast" id="toast" role="status" hidden></div>
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
-  <script src="js/questions.js"></script>
   <script src="js/level.js"></script>
-  <script src="js/chart.js"></script>
-  <script src="js/sylva.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

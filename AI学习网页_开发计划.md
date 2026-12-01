@@ -306,3 +306,15 @@ syncPlan()                        今日计划状态与模块状态同步（无�
 - **页面结构**：首页 hero 内嵌生态画布（`data-role="hero"` / `data-role="hero-canvas"`），hero 内收容深绿玻璃板闯关总览；各区块加 `data-reveal` 滚动显现标注与英文章节眉（section-kicker）；模块页 / 备份页同步挂接；三页均引入 `js/sylva.js`；
 - **交互**：滚动显现（IntersectionObserver + 滚动兜底清扫，一次性跳页不会卡隐藏）；`prefers-reduced-motion` 下动画静止、内容不隐藏；关闭 JS 时内容默认全部可见；悬停上浮、液态金属按钮高光；
 - **文件与测试**：新增 `js/sylva.js`、`assets/fonts/lexend-var.woff2`；重写 `css/style.css`，修改 `tools/build.mjs`；phase1 三处设计硬值断言更新（`#eef2ea` / `#e6efe3` / 20px）；重写 `tests/phase8.test.mjs`（13 项）锁定第三版设计系统；新增 `tests/phase9.test.mjs`（9 项）覆盖动画运行 / 减动效降级 / 滚动显现 / 无 JS 可见 / 视差 / 闯关答题回归 / 移动端 390px；全量 9 套件 101 项全部通过。
+
+### 8.6 全站重构（深蓝 + 蓝紫渐变 + 纯白 · 卡通柔和立体）
+
+用户上传 `ui/提示词.txt` 与 4 张参考图，要求按「深蓝导航 + 蓝紫渐变 + 纯白、卡通柔和立体」风格重做全套 UI，并采用新的页面结构：首页 / 课程分类 / 章节学习 / 章节练习 / 阅读笔记 / 学习记录与数据备份。
+
+- **品牌与导航**：品牌名改为「启航学习空间」；顶部深蓝导航（`--navy #1e2a52`，白色文字），右上搜索图标 + 用户头像；导航固定 5 项：首页 / 课程分类 / 我的学习 / 学习记录 / 数据备份（学习记录与数据备份指向 `data-backup.html` 的 `#records` / `#backup` 锚点，按 hash 高亮）；
+- **设计系统（第四版）**：品牌蓝紫渐变 `--grad linear-gradient(135deg,#5b6cff,#7c5cf5,#8b5cf6)`、背景 `#f6f7fb`、面板纯白、正文 `#1f2437`、金色星级 `#f6b93b`；20/26/14 三档圆角、柔和低饱和阴影（无发光）；本地 Lexend 可变字体继续使用；零外链不变；
+- **页面集合（11 页）**：`index.html`（渐变横幅 + 左标题右 2.5D 内联 SVG 插画 + 开始学习/查看课程 + 四功能卡 + 学习路线 4 阶段进度条 + 今日计划 + 底部说明）、`courses.html`（四门课程卡 + 闯关规则）、`section-1~4.html`（左目录 + 右内容，上一章/下一章）、`practice-section-1~4.html`（章节练习独立做题页）、`notes.html`（左目录 + 阅读正文 + 新增笔记/列表）、`data-backup.html`（环形进度图 + 统计卡 + 学习曲线 + 进度表格 + 答题记录 + 导出导入）；
+- **交互升级**：练习改为单题流做题流程——客观题（单选/判断/匹配/排序）提交自动判分（`correct` 字段入存储），填空/改写出参考答案后自评；答题进度 `done/total` 与正确/错误统计实时更新；刷新从第一道未作答题继续；学习曲线移到学习记录页；星级统计口径改为「客观判分 + 自评」混合；
+- **笔记功能**：新增 `js/notes.js` 与存储层 `notes` 字段；备份导出/恢复完整保留笔记与客观判分（`backup.js` parseBackup 同步扩展）；
+- **文件**：重写 `css/style.css`、`tools/build.mjs`、`js/store.js`、`js/questions.js`、`js/level.js`、`js/main.js`；新增 `js/notes.js`；删除 `js/sylva.js`；`js/chart.js` 与 `js/backup.js` 核对保留；
+- **测试**：9 个套件全部按新结构重写（phase1 静态骨架 9 项、phase2 数据与结构 8 项、phase3 做题流程 9 项、phase4 状态联动 7 项、phase5 笔记与备份 6 项、phase6 验收 5 项、phase7 闯关与记录页 6 项、phase8 设计系统 6 项、phase9 交互动效 5 项），`tests/all.mjs` 标题同步更新。

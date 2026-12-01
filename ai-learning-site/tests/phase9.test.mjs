@@ -1,265 +1,199 @@
-/* 阶段九测试：Sylva 交互与动效（深绿生态世界 + 滚动显现）
- * 覆盖：生态画布动画运行、prefers-reduced-motion 降级、滚动显现、
- * 无 JS 时内容全可见、指针视差不报错、交互回归、全站无报错、移动端无溢出。
+/* 阶段九测试：新交互与动效（排序题 / 匹配题判分细节 / 导航高亮与锚点 / 全站回归）
  * 运行：node tests/phase9.test.mjs
  */
-import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { Suite, assert, assertEqual, summarize } from './lib/runner.mjs';
 import { Browser, tempProfile } from './lib/cdp.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const fileUrl = (f) => pathToFileURL(path.join(ROOT, f)).href;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const requireCjs = createRequire(import.meta.url);
+const COURSE = requireCjs(path.join(ROOT, 'js', 'data.js'));
 
-const suite = new Suite('阶段九 · Sylva 交互与动效');
-const port = 9900 + Math.floor(Math.random() * 80);
-const browser = new Browser({ profileDir: tempProfile('phase9'), port });
+const suite = new Suite('阶段九 · 新交互与动效');
+const profileDir = tempProfile('phase9');
+const browser = new Browser({ profileDir, port: 10400 + Math.floor(Math.random() * 300) });
 
-/* ---------- 生态世界动画 ---------- */
+let page = null;
 
-suite.test('生态画布动画持续运行：帧计数随时间增长', async () => {
+async function open(file) {
+  if (page) await page.close();
+  page = await browser.openFile(path.join(ROOT, file));
+}
+
+function navActive() {
+  return page.eval(`(function(){
+    var a = document.querySelector('.main-nav a.is-active');
+    return a ? { href: a.getAttribute('href'), text: a.textContent.trim(), aria: a.getAttribute('aria-current') } : null;
+  })()`);
+}
+
+suite.test('排序题：按序号点选、提交正确顺序判对', async () => {
   await browser.start();
-  const page = await browser.openFile('index.html');
-  await page.waitFor(`(function(){
-    var c = document.querySelector('[data-role="hero-canvas"]');
-    var n = parseInt(c && c.getAttribute('data-frame'), 10);
-    return Number.isFinite(n) && n > 0;
-  })()`, 8000, '画布开始绘制');
-  const frames = await page.eval(`(async function(){
-    var c = document.querySelector('[data-role="hero-canvas"]');
-    var a = parseInt(c.getAttribute('data-frame'), 10);
-    await new Promise(function(r){ setTimeout(r, 500); });
-    var b = parseInt(c.getAttribute('data-frame'), 10);
-    return { a: a, b: b, visible: c.getBoundingClientRect().height > 0 };
-  })()`);
-  assert(Number.isFinite(frames.a) && frames.a > 0, '初始帧计数异常');
-  assert(frames.b > frames.a, `动画未推进：${frames.a} -> ${frames.b}`);
-  assert(frames.visible, '画布不可见');
-  assertEqual(await page.eval('(window.__pageErrors || []).length'), 0, '动画运行中出现页面错误');
-  await page.close();
-});
-
-suite.test('prefers-reduced-motion：动画静止为静态一帧，滚动显现不隐藏内容', async () => {
-  const page = await browser.openFile('index.html');
-  await page.waitFor(`!!document.querySelector('[data-role="hero-canvas"]')`, 8000, '首页画布加载');
-  await page.send('Emulation.setEmulatedMedia', {
-    features: [{ name: 'prefers-reduced-motion', value: 'reduce' }]
-  });
-  await page.reload();
-  await page.waitFor(`document.body && document.body.dataset.page === 'index' && !!document.querySelector('[data-role="hero-canvas"]')`, 8000, '减动效重载');
-  const info1 = await page.eval(`(function(){
-    var c = document.querySelector('[data-role="hero-canvas"]');
-    var sec = document.querySelectorAll('[data-reveal]')[0];
-    return {
-      frame: c.getAttribute('data-frame'),
-      reduced: window.AISylva ? window.AISylva.reduced : null,
-      htmlAnim: document.documentElement.classList.contains('js-anim'),
-      firstOpacity: getComputedStyle(sec).opacity
-    };
-  })()`);
-  assertEqual(info1.frame, 'static', '减动效时画布应静止');
-  assertEqual(info1.reduced, true, 'AISylva 应识别减动效偏好');
-  assertEqual(info1.htmlAnim, false, '减动效时不应启用 js-anim');
-  assertEqual(info1.firstOpacity, '1', '减动效时内容应完全可见');
-  await sleep(400);
-  const frameAfter = await page.eval(`document.querySelector('[data-role="hero-canvas"]').getAttribute('data-frame')`);
-  assertEqual(frameAfter, 'static', '减动效时画布不应开始循环');
-  await page.send('Emulation.setEmulatedMedia', { features: [] });
-  await page.reload();
-  await page.waitFor(`document.body && document.body.dataset.page === 'index' && !!window.AISylva`, 8000, '恢复正常重载');
-  const restored = await page.eval(`(function(){
-    return {
-      frame: document.querySelector('[data-role="hero-canvas"]').getAttribute('data-frame'),
-      reduced: window.AISylva ? window.AISylva.reduced : null
-    };
-  })()`);
-  assertEqual(restored.reduced, false, '取消减动效后应恢复正常');
-  assert(restored.frame !== 'static', '取消减动效后动画应恢复');
-  await page.close();
-});
-
-/* ---------- 滚动显现 ---------- */
-
-suite.test('滚动显现：首屏以下区块先隐藏，滚动进入视口后显现', async () => {
-  const page = await browser.openFile('index.html');
-  await page.waitFor(`document.documentElement.classList.contains('js-anim')`, 8000, '滚动显现机制启用');
-  const before = await page.eval(`(function(){
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-    var last = els[els.length - 1];
-    return {
-      jsAnim: document.documentElement.classList.contains('js-anim'),
-      total: els.length,
-      lastVisible: last.classList.contains('is-visible'),
-      lastInView: last.getBoundingClientRect().top < window.innerHeight
-    };
-  })()`);
-  assertEqual(before.jsAnim, true, 'JS 可用时应启用 js-anim');
-  assert(before.total >= 5, '滚动显现区块过少');
-  assert(!before.lastInView, '测试前提失效：最后一个区块应位于首屏之外');
-  assertEqual(before.lastVisible, false, '首屏外的区块不应提前显现');
-
-  await page.eval('window.scrollTo(0, document.body.scrollHeight)');
-  await page.waitFor(`(function(){
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-    return els.every(function(el){ return el.classList.contains('is-visible'); });
-  })()`, 8000, '滚动后全部区块显现');
-
-  const after = await page.eval(`(function(){
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-    var visible = els.filter(function(el){ return el.classList.contains('is-visible'); }).length;
-    var opacity = els[els.length - 1].classList.contains('is-visible') ? 'shown' : 'hidden';
-    return { visible: visible, total: els.length, last: opacity };
-  })()`);
-  assertEqual(after.visible, after.total, '滚动后仍有区块未显现');
-  await page.close();
-});
-
-suite.test('模块页与备份页同样具备滚动显现（无 JS 报错）', async () => {
-  for (const f of ['section-2.html', 'data-backup.html']) {
-    const page = await browser.openFile(f);
-    await page.waitFor(`document.documentElement.classList.contains('js-anim')`, 8000, `${f} 滚动显现启用`);
-    const info = await page.eval(`(function(){
-      return {
-        jsAnim: document.documentElement.classList.contains('js-anim'),
-        reveal: document.querySelectorAll('[data-reveal]').length,
-        errors: (window.__pageErrors || []).length
-      };
-    })()`);
-    assertEqual(info.jsAnim, true, `${f} 未启用滚动显现`);
-    assert(info.reveal >= 3, `${f} 滚动显现区块过少`);
-    assertEqual(info.errors, 0, `${f} 存在 JS 报错`);
-    await page.close();
-  }
-});
-
-/* ---------- 无 JS 兜底 ---------- */
-
-suite.test('关闭 JS 后内容全部直接可见（无 js-anim 类、区块不透明）', async () => {
-  const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const noJs = src.replace(/<script[\s\S]*?<\/script>/g, '');
-  const tmpFile = path.join(ROOT, '_nojs-sylva-check.html');
-  fs.writeFileSync(tmpFile, noJs, 'utf8');
-  try {
-    const page = await browser.openFile('_nojs-sylva-check.html');
-    await page.waitFor(`!!document.querySelector('.hero h1') && document.body.dataset.page === 'index'`, 8000, '无 JS 页面加载');
-    const info = await page.eval(`(function(){
-      var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-      return {
-        jsAnim: document.documentElement.classList.contains('js-anim'),
-        total: els.length,
-        hiddenCount: els.filter(function(el){ return getComputedStyle(el).opacity !== '1'; }).length,
-        h1: !!document.querySelector('.hero h1')
-      };
-    })()`);
-    assertEqual(info.jsAnim, false, '无 JS 时不应有 js-anim 类');
-    assertEqual(info.h1, true, '无 JS 时 hero 标题应存在');
-    assertEqual(info.hiddenCount, 0, `无 JS 时有 ${info.hiddenCount} 个区块被隐藏`);
-    await page.close();
-  } finally {
-    fs.unlinkSync(tmpFile);
-  }
-});
-
-/* ---------- 指针视差 ---------- */
-
-suite.test('指针视差：指针移动不报错，动画继续推进', async () => {
-  const page = await browser.openFile('index.html');
-  await page.waitFor(`(function(){
-    var c = document.querySelector('[data-role="hero-canvas"]');
-    var n = parseInt(c && c.getAttribute('data-frame'), 10);
-    return Number.isFinite(n) && n > 0;
-  })()`, 8000, '画布开始绘制');
+  await open('practice-section-3.html'); // m3-q6 是流程排序题
+  await page.waitFor(`document.querySelectorAll('.q-card').length === 7`);
+  /* 直接跳到第 6 题 */
   await page.eval(`(function(){
-    var hero = document.querySelector('.hero');
-    var i;
-    for (i = 0; i < 5; i += 1) {
-      hero.dispatchEvent(new PointerEvent('pointermove', {
-        clientX: 100 + i * 40, clientY: 50 + i * 20, bubbles: true
-      }));
+    var cards = document.querySelectorAll('.q-card');
+    for (var i = 0; i < cards.length; i += 1) {
+      if (cards[i].getAttribute('data-qid') === 'm3-q6') {
+        for (var k = 0; k < i; k += 1) document.querySelector('[data-role="next"]').click();
+      }
     }
-    return true;
   })()`);
-  const info = await page.eval(`(async function(){
-    var c = document.querySelector('[data-role="hero-canvas"]');
-    var a = parseInt(c.getAttribute('data-frame'), 10);
-    await new Promise(function(r){ setTimeout(r, 300); });
-    var b = parseInt(c.getAttribute('data-frame'), 10);
-    return { a: a, b: b, errors: (window.__pageErrors || []).length };
+  await page.waitFor(`document.querySelector('.q-card:not([hidden])').getAttribute('data-qid') === 'm3-q6'`);
+
+  /* 按正确顺序点选步骤 0→4（data-key 对应 steps 下标） */
+  await page.eval(`(function(){
+    var card = document.querySelector('.q-card[data-qid="m3-q6"]');
+    var chips = card.querySelectorAll('.q-sort-item');
+    [].forEach.call(chips, function(c){ c.click(); });
   })()`);
-  assert(info.b > info.a, '视差触发后动画停止');
-  assertEqual(info.errors, 0, '视差触发产生页面错误');
-  await page.close();
+  const numbers = await page.eval(`(function(){
+    var card = document.querySelector('.q-card[data-qid="m3-q6"]');
+    return [].map.call(card.querySelectorAll('.q-sort-num'), function(n){ return n.textContent; }).join('');
+  })()`);
+  /* 展示顺序被生成器打乱，但点击顺序=展示顺序 → 序号应为 1..5 按展示顺序排列 */
+  assert(/^12345$/.test(numbers), '点击顺序应显示 ①~⑤：' + numbers);
+
+  await page.eval(`document.querySelector('.q-card[data-qid="m3-q6"] [data-role="submit"]').click()`);
+  await page.waitFor(`document.querySelector('.q-card[data-qid="m3-q6"] [data-role="result"]').textContent.includes('回答错误')`);
+  const state = await page.eval(`AIStore.getQuestion('m3-q6')`);
+  assert(Array.isArray(state.answer) && state.answer.length === 5, '应保存点击顺序');
+  assertEqual(state.correct, false, '按展示乱序点选应判错（正确顺序需按 steps 原始序号）');
+
+  /* 重新按正确顺序作答：先清掉该题记录，再从第一道未作答题导航过去 */
+  await page.eval(`AIStore.clearQuestion('m3-q6')`);
+  await page.reload();
+  await page.waitFor(`document.querySelectorAll('.q-card').length === 7`);
+  await page.eval(`(function(){
+    while (document.querySelector('.q-card:not([hidden])').getAttribute('data-qid') !== 'm3-q6') {
+      document.querySelector('[data-role="next"]').click();
+    }
+  })()`);
+  await page.waitFor(`document.querySelector('.q-card:not([hidden])').getAttribute('data-qid') === 'm3-q6'`);
+  const order = await page.eval(`(function(){
+    var card = document.querySelector('.q-card[data-qid="m3-q6"]');
+    var chips = card.querySelectorAll('.q-sort-item');
+    var correct = AI_COURSE.modules[2].exercises[5].answer; // [0,1,2,3,4]
+    var byKey = {};
+    [].forEach.call(chips, function(c){ byKey[c.getAttribute('data-key')] = c; });
+    correct.forEach(function(key){ byKey[key].click(); });
+    return correct.length;
+  })()`);
+  assertEqual(order, 5, '正确顺序点选完成');
+  await page.eval(`document.querySelector('.q-card[data-qid="m3-q6"] [data-role="submit"]').click()`);
+  await page.waitFor(`document.querySelector('.q-card[data-qid="m3-q6"] [data-role="result"]').textContent.includes('回答正确')`);
+  const locked = await page.eval(`(function(){
+    var card = document.querySelector('.q-card[data-qid="m3-q6"]');
+    return [].every.call(card.querySelectorAll('.q-sort-item'), function(c){ return c.disabled; });
+  })()`);
+  assert(locked, '提交后排序按钮应锁定');
 });
 
-/* ---------- 交互回归 ---------- */
-
-suite.test('闯关与答题在新结构下仍可用：首页进第一关，展开答案正常', async () => {
-  const page = await browser.openFile('index.html');
-  await page.waitFor(`document.body && document.body.dataset.page === 'index' && !!document.querySelector('[data-module-card="section-1"]')`, 8000, '首页加载');
-  await page.eval(`document.querySelector('[data-module-card="section-1"]').click(); true`);
-  await page.waitFor(`document.readyState === 'complete' && !!window.AIApp && document.body.dataset.module === 'section-1' && document.querySelectorAll('.q-card').length === 6`, 8000, '进入第一关且交互就绪');
-  const info = await page.eval(`(function(){
-    var card = document.querySelector('[data-qid="m1-q1"]');
-    card.querySelector('[data-role="reveal"]').click();
-    var answer = card.querySelector('[data-role="answer"]');
+suite.test('匹配题：全错提交 → 回答错误、错误下拉标红、正确对应展开', async () => {
+  await open('practice-section-4.html'); // m4-q6 匹配题
+  await page.waitFor(`document.querySelectorAll('.q-card').length === 6`);
+  await page.eval(`(function(){
+    var cards = document.querySelectorAll('.q-card');
+    var i = 0;
+    while (cards[i].getAttribute('data-qid') !== 'm4-q6') { document.querySelector('[data-role="next"]').click(); i += 1; }
+  })()`);
+  await page.waitFor(`document.querySelector('.q-card:not([hidden])').getAttribute('data-qid') === 'm4-q6'`);
+  /* 全部选错：右项 3 个时轮换选 (i+1) % 4，最后一对错位 */
+  await page.eval(`(function(){
+    var card = document.querySelector('.q-card[data-qid="m4-q6"]');
+    var selects = card.querySelectorAll('.q-match-select');
+    for (var i = 0; i < selects.length; i += 1) {
+      var wrong = (i + 1) % selects.length;
+      selects[i].value = String(wrong);
+    }
+    card.querySelector('[data-role="submit"]').click();
+  })()`);
+  await page.waitFor(`document.querySelector('.q-card[data-qid="m4-q6"] [data-role="result"]').textContent.includes('回答错误')`);
+  const detail = await page.eval(`(function(){
+    var card = document.querySelector('.q-card[data-qid="m4-q6"]');
     return {
-      cards: document.querySelectorAll('.q-card').length,
-      answerVisible: !answer.hidden,
-      level: !!document.querySelector('.lvl-badge'),
-      errors: (window.__pageErrors || []).length
+      wrongCount: card.querySelectorAll('.q-match-select.is-wrong').length,
+      answerVisible: !card.querySelector('[data-role="answer"]').hidden,
+      prWrong: document.querySelector('[data-role="pr-wrong"]').textContent.trim()
     };
   })()`);
-  assertEqual(info.cards, 6, '第一关题目数量');
-  assertEqual(info.answerVisible, true, '点击后答案区应显示');
-  assertEqual(info.level, true, '关卡徽标缺失');
-  assertEqual(info.errors, 0, '交互过程中出现 JS 报错');
-  await page.close();
+  assertEqual(detail.wrongCount, 4, '四个下拉都应标红');
+  assert(detail.answerVisible, '答案解析应展开');
+  assertEqual(detail.prWrong, '1', '错误统计 +1');
 });
 
-/* ---------- 全站与响应式 ---------- */
+suite.test('导航高亮：按页面类型与 hash 正确切换', async () => {
+  await open('index.html');
+  await page.waitFor(`document.querySelector('.main-nav a.is-active') !== null`);
+  let active = await navActive();
+  assertEqual(active.text, '首页', '首页导航高亮');
 
-suite.test('全站 6 页（含 sylva.js）无 JS 报错', async () => {
-  for (const f of ['index.html', 'section-1.html', 'section-2.html', 'section-3.html', 'section-4.html', 'data-backup.html']) {
-    const page = await browser.openFile(f);
-    await page.waitFor(`document.body && document.body.dataset.page !== '' && (document.readyState === 'complete')`, 8000, `${f} 加载`);
-    const info = await page.eval(`(function(){
-      return {
-        errors: (window.__pageErrors || []).length,
-        sylvaLoaded: typeof window.AISylva !== 'undefined' || document.querySelector('[data-role="hero-canvas"]') === null
-      };
-    })()`);
-    assertEqual(info.errors, 0, `${f} 存在 JS 报错`);
-    assertEqual(info.sylvaLoaded, true, `${f} sylva.js 未正常执行`);
-    await page.close();
+  await open('courses.html');
+  await page.waitFor(`document.querySelector('.main-nav a.is-active') !== null`);
+  active = await navActive();
+  assertEqual(active.text, '课程分类', '课程分类导航高亮');
+
+  await open('notes.html');
+  await page.waitFor(`document.querySelector('.main-nav a.is-active') !== null`);
+  active = await navActive();
+  assertEqual(active.text, '我的学习', '阅读笔记归属我的学习');
+
+  await open('practice-section-2.html');
+  await page.waitFor(`document.querySelector('.main-nav a.is-active') !== null`);
+  active = await navActive();
+  assertEqual(active.text, '我的学习', '章节练习归属我的学习');
+
+  await page.goto(new URL('data-backup.html#backup', new URL('file://' + path.join(ROOT, 'data-backup.html'))).href);
+  await page.waitFor(`document.querySelector('.main-nav a.is-active') !== null`);
+  active = await navActive();
+  assertEqual(active.text, '数据备份', 'hash=backup 高亮数据备份');
+
+  await page.eval(`location.hash = '#records'`);
+  await page.waitFor(`document.querySelector('.main-nav a.is-active').textContent.trim() === '学习记录'`);
+  active = await navActive();
+  assertEqual(active.text, '学习记录', 'hash=records 高亮学习记录');
+});
+
+suite.test('aria-current 与 toast 组件行为', async () => {
+  await open('index.html');
+  await page.waitFor(`document.querySelector('.main-nav a.is-active') !== null`);
+  const aria = await page.eval(`document.querySelector('.main-nav a.is-active').getAttribute('aria-current')`);
+  assertEqual(aria, 'page', '当前导航项应有 aria-current="page"');
+  await page.eval(`AIApp.toast('测试提示')`);
+  await page.waitFor(`!document.getElementById('toast').hidden`);
+  const text = await page.eval(`document.getElementById('toast').textContent`);
+  assertEqual(text, '测试提示', 'toast 文案');
+  await page.waitFor(`document.getElementById('toast').hidden`, 6000, 'toast 自动隐藏');
+});
+
+suite.test('全站回归：12 页无脚本报错、每页一个 h1', async () => {
+  const files = [
+    'index.html',
+    'courses.html',
+    'notes.html',
+    'data-backup.html',
+    'section-1.html',
+    'section-2.html',
+    'section-3.html',
+    'section-4.html',
+    'practice-section-1.html',
+    'practice-section-2.html',
+    'practice-section-3.html',
+    'practice-section-4.html'
+  ];
+  for (const f of files) {
+    await open(f);
+    await page.waitFor(`document.querySelector('h1') !== null`);
+    const h1 = await page.eval(`document.querySelectorAll('h1').length`);
+    assertEqual(h1, 1, `${f} h1 数量`);
+    assertEqual(page.errors.length, 0, `${f} 页面脚本报错：` + page.errors.join('; '));
   }
-});
-
-suite.test('移动端 390px：hero 生态画布不撑破布局，无横向溢出', async () => {
-  const page = await browser.openFile('index.html');
-  await page.waitFor(`!!document.querySelector('.hero-canvas')`, 8000, '首页画布加载');
-  await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  await sleep(350);
-  const info = await page.eval(`(function(){
-    var hero = document.querySelector('.hero');
-    var canvas = document.querySelector('[data-role="hero-canvas"]');
-    return {
-      scrollW: document.documentElement.scrollWidth,
-      innerW: window.innerWidth,
-      heroW: hero.getBoundingClientRect().width,
-      canvasW: canvas.getBoundingClientRect().width,
-      errors: (window.__pageErrors || []).length
-    };
-  })()`);
-  assert(info.scrollW <= info.innerW + 1, `390px 下出现横向溢出（${info.scrollW} > ${info.innerW}）`);
-  assert(info.canvasW <= info.heroW + 1, '画布宽于 hero 容器');
-  assertEqual(info.errors, 0, '移动端存在 JS 报错');
-  await page.send('Emulation.clearDeviceMetricsOverride');
   await page.close();
+  await browser.close();
 });
 
-const result = await suite.run();
-await browser.close();
-summarize([result]);
+summarize([await suite.run()]);

@@ -20,15 +20,15 @@ const phases = [
 ];
 
 const titles = {
-  'phase1.test.mjs': '阶段一 · 静态骨架',
-  'phase2.test.mjs': '阶段二 · 课程内容',
-  'phase3.test.mjs': '阶段三 · 练习题交互',
-  'phase4.test.mjs': '阶段四 · 本地记录与今日计划',
-  'phase5.test.mjs': '阶段五 · 本地备份与恢复',
+  'phase1.test.mjs': '阶段一 · 新视觉静态骨架',
+  'phase2.test.mjs': '阶段二 · 课程数据与新页面结构',
+  'phase3.test.mjs': '阶段三 · 章节练习做题流程',
+  'phase4.test.mjs': '阶段四 · 本地记录与状态联动',
+  'phase5.test.mjs': '阶段五 · 阅读笔记与本地备份恢复',
   'phase6.test.mjs': '阶段六 · 整体验收',
-  'phase7.test.mjs': '阶段七 · 闯关玩法与学习曲线',
-  'phase8.test.mjs': '阶段八 · Sylva 绿色生活视觉重构',
-  'phase9.test.mjs': '阶段九 · Sylva 交互与动效'
+  'phase7.test.mjs': '阶段七 · 闯关玩法与学习记录页',
+  'phase8.test.mjs': '阶段八 · 新视觉设计系统',
+  'phase9.test.mjs': '阶段九 · 新交互与动效'
 };
 
 console.log('AI 启航 · 全量测试');
