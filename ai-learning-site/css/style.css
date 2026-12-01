@@ -220,7 +220,7 @@ html.js-anim [data-reveal] {
   transform: translateY(18px);
   transition: opacity .6s var(--ease), transform .6s var(--ease);
 }
-html.js-anim [data-reveal].is-visible {
+html.js-anim [data-reveal].is-in {
   opacity: 1;
   transform: none;
 }

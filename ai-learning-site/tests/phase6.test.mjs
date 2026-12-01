@@ -85,19 +85,35 @@ suite.test('降级动效：模拟 prefers-reduced-motion 时内容完全可见',
   await browser.close();
 });
 
-suite.test('入场动效：js-anim 类注入、滚动后 is-in 生效', async () => {
+suite.test('入场动效：js-anim 类注入、滚动后 is-in 生效且区块恢复可见', async () => {
   await browser.start();
   const page = await browser.openFile(path.join(ROOT, 'index.html'));
   await page.waitFor(`document.documentElement.classList.contains('js-anim')`);
   const hasAnim = await page.eval(`document.documentElement.classList.contains('js-anim')`);
   assert(hasAnim, '应注入 js-anim 类');
+  /* 视口内的区块滚动显现后必须真的可见（computed opacity 回到 1） */
   await page.eval(`(function(){
     var els = document.querySelectorAll('[data-reveal]');
     if (els.length) els[els.length - 1].scrollIntoView({ block: 'center' });
   })()`);
-  await page.waitFor(`(function(){ var els = document.querySelectorAll('[data-reveal]'); return els.length > 0 && [].some.call(els, function(el){ return el.classList.contains('is-in'); }); })()`);
-  const anyIn = await page.eval(`[].some.call(document.querySelectorAll('[data-reveal]'), function(el){ return el.classList.contains('is-in'); })`);
-  assert(anyIn, '滚动后应有区块进入动画完成态');
+  await page.waitFor(`(function(){
+    var els = document.querySelectorAll('[data-reveal]');
+    for (var i = 0; i < els.length; i += 1) {
+      if (els[i].classList.contains('is-in') && Number(getComputedStyle(els[i]).opacity) === 1) return true;
+    }
+    return false;
+  })()`, 10000, '等待 is-in 区块过渡到 opacity=1');
+  const check = await page.eval(`(function(){
+    var els = document.querySelectorAll('[data-reveal]');
+    var anyIn = [].some.call(els, function(el){ return el.classList.contains('is-in'); });
+    var visibleCount = 0;
+    for (var i = 0; i < els.length; i += 1) {
+      if (els[i].classList.contains('is-in') && Number(getComputedStyle(els[i]).opacity) === 1) visibleCount += 1;
+    }
+    return { anyIn: anyIn, visibleCount: visibleCount };
+  })()`);
+  assert(check.anyIn, '滚动后应有区块进入动画完成态');
+  assert(check.visibleCount > 0, 'is-in 区块的 computed opacity 必须为 1（否则类名与 CSS 脱节，内容会消失）');
   await page.close();
   await browser.close();
 });
